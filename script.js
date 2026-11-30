@@ -7,20 +7,38 @@ if (window.top !== window.self) {
 // Mobile nav
 const navToggle = document.getElementById("navToggle");
 const navLinks = document.getElementById("navLinks");
-navToggle.addEventListener("click", () => {
-  const open = navLinks.classList.toggle("open");
+function setMenu(open) {
+  navLinks.classList.toggle("open", open);
   navToggle.setAttribute("aria-expanded", open);
-});
+  navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+navToggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
 navLinks.addEventListener("click", (e) => {
-  if (e.target.tagName === "A") {
-    navLinks.classList.remove("open");
-    navToggle.setAttribute("aria-expanded", "false");
+  if (e.target.tagName === "A") setMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && navLinks.classList.contains("open")) {
+    setMenu(false);
+    navToggle.focus();
   }
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Leak-guard demo. Rules are checked in order; earlier rules win on overlap.
+// Luhn checksum, so order numbers and phone numbers aren't mistaken for cards.
+function luhn(s) {
+  const digits = s.replace(/\D/g, "");
+  let sum = 0;
+  for (let i = 0; i < digits.length; i++) {
+    let d = +digits[digits.length - 1 - i];
+    if (i % 2) { d *= 2; if (d > 9) d -= 9; }
+    sum += d;
+  }
+  return sum % 10 === 0;
+}
+
+// Leak-guard demo. Rules are checked in order; earlier rules win on overlap,
+// so specific detectors come before the generic ones. `check` filters false positives.
 const RULES = [
   { label: "Private key", re: /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g },
   { label: "Anthropic API key", re: /\bsk-ant-[A-Za-z0-9_-]{20,}/g },
@@ -30,16 +48,18 @@ const RULES = [
   { label: "Slack token", re: /\bxox[abprs]-[A-Za-z0-9-]{10,}/g },
   { label: "Google API key", re: /\bAIza[0-9A-Za-z_-]{35}\b/g },
   { label: "JWT", re: /\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g },
-  { label: "Connection string", re: /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s'"]+/g },
-  { label: "Password", re: /\b(?:password|passwd|pwd|secret)\s*[:=]\s*\S+/gi },
-  { label: "Card number", re: /\b(?:\d[ -]?){13,16}\b/g },
+  { label: "Connection string", re: /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqp):\/\/[^\s'"]+/g },
+  { label: "Credentials in URL", re: /\b[a-z][a-z0-9+.-]*:\/\/[^\s:@/]+:[^\s@/]+@[^\s'"]+/gi },
+  { label: "Password", re: /\b\w*(?:password|passwd|pwd)\w*(?:\s*[:=]\s*|\s+is\s+)\S+/gi },
+  { label: "Secret / API key", re: /\b\w*(?:api[_-]?key|access[_-]?key|secret|token)\w*\s*[:=]\s*["']?[^\s"']{8,}/gi },
+  { label: "Card number", re: /\b\d(?:[ -]?\d){12,18}\b/g, check: luhn },
   { label: "Email address", re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g },
 ];
 
 const EXAMPLE = `Hey, can you fix this script? It keeps failing.
 
 OPENAI_API_KEY=sk-proj-Xk29fLq8Zt0iWm4Rv1Nc7yBa0YdEey5Hg3Jk
-AWS_KEY=AKIAZ427QX4M92N8P45R1T3W
+AWS_KEY=AKIAZ427QX4M92N8P45R
 DATABASE_URL=postgres://admin:hunter2@db.internal:5432/prod
 password: Summer2026!
 
@@ -57,6 +77,7 @@ function scan(text) {
   const hits = [];
   for (const rule of RULES) {
     for (const m of text.matchAll(rule.re)) {
+      if (rule.check && !rule.check(m[0])) continue;
       const start = m.index, end = start + m[0].length;
       if (!hits.some((h) => start < h.end && end > h.start)) hits.push({ start, end, label: rule.label });
     }
@@ -138,6 +159,9 @@ if (TURNSTILE_SITE_KEY) {
   contactForm.addEventListener("focusin", loadTurnstile, { once: true });
 }
 
+const turnstileToken = () =>
+  turnstileWidget !== null ? window.turnstile.getResponse(turnstileWidget) || "" : "";
+
 function mailtoFor(f) {
   const company = f.get("company") ? `, ${f.get("company")}` : "";
   const subject = `${f.get("topic")} enquiry — ${f.get("name")}${company}`;
@@ -168,11 +192,21 @@ contactForm.addEventListener("submit", async (e) => {
 
   let token = "";
   if (TURNSTILE_SITE_KEY) {
-    token = turnstileWidget !== null ? window.turnstile.getResponse(turnstileWidget) || "" : "";
+    token = turnstileToken();
     if (!token) {
+      // Fast typists can beat the check; give it up to ~10s before giving up.
       loadTurnstile();
-      setStatus("is-error", `Running a quick security check. Please try again in a few seconds, or <a href="${mailtoFor(f)}">email us directly</a>.`);
-      return;
+      contactSubmit.disabled = true;
+      setStatus(null, "Running a quick security check…");
+      for (let i = 0; i < 40 && !token; i++) {
+        await new Promise((r) => setTimeout(r, 250));
+        token = turnstileToken();
+      }
+      contactSubmit.disabled = false;
+      if (!token) {
+        setStatus("is-error", `The security check didn't finish. Please try again, or <a href="${mailtoFor(f)}">email us directly</a>.`);
+        return;
+      }
     }
   }
 

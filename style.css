@@ -37,6 +37,8 @@ body {
 }
 ::selection { background: var(--accent); color: #04120c; }
 a { color: inherit; text-decoration: none; }
+/* Visible keyboard focus everywhere (mouse clicks stay clean) */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 h1, h2, h3, h4 { font-family: var(--display); line-height: 1.1; margin: 0 0 .5em; letter-spacing: -0.025em; font-weight: 600; }
 h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); max-width: 20ch; }
 h3 { font-size: 1.2rem; }
@@ -454,7 +456,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   margin-bottom: 28px; user-select: none;
 }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; border-top: 1px solid var(--border); padding-top: 24px; }
-.footer-links { display: flex; gap: 22px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .footer-links a:hover { color: var(--accent); }
 
 /* Reveal on scroll */
@@ -469,6 +471,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 
 /* Responsive */
 @media (max-width: 1020px) {
+  .nav-links { gap: 20px; }
   .hero-inner { grid-template-columns: 1fr; gap: 64px; }
   .hero-visual { max-width: 560px; }
   .console { transform: none; }
@@ -494,17 +497,21 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   .case-head { flex-direction: column; align-items: flex-start; }
   .case-metric { text-align: left; }
 }
-@media (max-width: 720px) {
+/* Hamburger menu: seven links plus the CTA stop fitting beside the logo below ~860px */
+@media (max-width: 860px) {
   .nav-toggle { display: block; }
   .nav-links {
     position: absolute; top: 72px; left: 0; right: 0;
     flex-direction: column; align-items: flex-start; gap: 20px;
-    padding: 24px 16px; background: rgba(6, 6, 7, .97); border-bottom: 1px solid var(--border);
+    padding: 24px; background: rgba(6, 6, 7, .97); border-bottom: 1px solid var(--border);
     display: none;
   }
   .nav-links.open { display: flex; }
   .nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
   .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+}
+@media (max-width: 720px) {
+  .nav-links { padding: 24px 16px; }
   .hero { padding: 48px 0 80px; }
   .section { padding: 80px 0; }
   .sec-head { margin-bottom: 40px; }
