@@ -54,14 +54,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   animation: shimmer 8s linear infinite;
 }
 @keyframes shimmer { to { background-position: 200% center; } }
+/* Section headings use a solid accent; the gradient is kept for the hero headline only */
+.accent { color: var(--accent); }
 
 /* Ambient background */
 .ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-/* Glows are plain radial gradients: same soft look as a live blur, without the GPU cost */
-.orb { position: absolute; border-radius: 50%; opacity: .14; }
-.orb-1 { width: 1000px; height: 1000px; background: radial-gradient(closest-side, var(--accent), transparent); top: -420px; left: -360px; }
-.orb-2 { width: 860px; height: 860px; background: radial-gradient(closest-side, var(--accent-3), transparent); top: 30%; right: -370px; opacity: .1; }
-.orb-3 { width: 780px; height: 780px; background: radial-gradient(closest-side, var(--accent-2), transparent); bottom: -360px; left: 30%; opacity: .07; }
 .ambient::after {
   content: ""; position: absolute; inset: 0; opacity: .07;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -115,7 +112,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0; transition: transform .2s; }
 
 /* Hero */
-.hero { position: relative; padding: 80px 0 110px; overflow-x: clip; }
+.hero { position: relative; padding: 80px 0 110px; overflow-x: clip; isolation: isolate; }
+/* One soft glow behind the hero, instead of page-wide orbs */
+.hero::before, .notfound::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 900px; height: 700px; top: -300px; left: -260px;
+  background: radial-gradient(closest-side, rgba(62, 230, 168, .12), transparent);
+}
 .grid-bg {
   position: absolute; inset: -72px 0 0;
   background: url("hero-bg.svg") center / cover no-repeat;
@@ -145,7 +148,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   background: linear-gradient(180deg, rgba(20, 20, 23, .78), rgba(12, 12, 14, .82));
   backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
   border: 1px solid var(--border-strong); border-radius: var(--radius);
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(62, 230, 168, .06), 0 0 80px -20px rgba(62, 230, 168, .25);
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .7), 0 0 0 1px rgba(62, 230, 168, .06), 0 0 40px -12px rgba(62, 230, 168, .18);
   overflow: hidden;
   transform: perspective(1200px) rotateY(-6deg) rotateX(3deg);
   transition: transform .6s;
@@ -308,7 +311,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .cases { display: grid; gap: 28px; }
 .case {
   background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px; overflow: hidden;
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .7);
 }
 .case-head { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 36px 36px 32px; border-bottom: 1px solid var(--border); background: radial-gradient(600px 200px at 100% 0%, rgba(62, 230, 168, .08), transparent); }
 .case-label { font-family: var(--mono); font-size: .72rem; color: var(--accent); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
@@ -392,7 +395,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
     radial-gradient(500px 300px at 100% 100%, rgba(129, 140, 248, .12), transparent 70%),
     var(--surface-solid);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 50px 100px -40px rgba(0, 0, 0, .9);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, .75);
 }
 .contact-panel::before {
   content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
@@ -441,7 +444,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .faq-item p { margin: 0; padding: 0 24px 22px; color: var(--muted); max-width: 72ch; }
 
 /* 404 page */
-.notfound { min-height: 100vh; max-width: 760px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; justify-content: center; }
+.notfound { position: relative; isolation: isolate; overflow-x: clip; min-height: 100vh; max-width: 760px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; justify-content: center; }
 .notfound .logo { margin-bottom: 56px; }
 .notfound h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -0.035em; margin-bottom: 18px; }
 .notfound .hero-cta { margin-top: 28px; }
