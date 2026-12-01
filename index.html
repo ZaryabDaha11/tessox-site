@@ -121,7 +121,7 @@
             "name": "What kind of work can Tessox automate?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Lead routing, reporting, research, data entry, support triage and other repetitive operations. Past projects include Reddit social listening with CRM lead routing, automated technical SEO audits, YouTube audience research, cross-platform reporting into PostgreSQL, competitor tracking, and workflow error recovery with Slack alerts."
+              "text": "Lead routing, reporting, research, data entry, support triage and other repetitive operations. Past work includes an on-device AI data-leak prevention browser extension, privacy-first lead automation with human approval, n8n monitoring with Slack alerts, code-aware RAG over internal repositories, Reddit social listening with CRM lead routing, and cross-platform reporting into PostgreSQL."
             }
           },
           {
@@ -364,20 +364,79 @@
       </div>
     </section>
 
-    <!-- RECENT OUTCOMES -->
+    <!-- WORK -->
     <section id="work" class="section">
       <div class="wrap">
         <div class="sec-head sec-head-split">
           <div>
-            <p class="kicker">Recent outcomes</p>
-            <h2>Workflows that buy back your team's <span class="accent">time</span></h2>
+            <p class="kicker">Work</p>
+            <h2>What we&#39;ve <span class="accent">built</span></h2>
           </div>
-          <p class="section-lede">We build systems that eliminate manual data entry, connect disconnected software, and automate the tedious parts of your business operations.</p>
+          <p class="section-lede">Automations that take manual work off a team, and the security and private-AI tools we build to keep company data where it belongs.</p>
         </div>
         <div class="projects">
           <article class="project spot">
             <div class="project-top">
               <span class="project-idx">01</span>
+              <span class="project-stack">Product · Browser extension</span>
+            </div>
+            <h3>AI Data-Leak Prevention Extension</h3>
+            <dl class="project-meta">
+              <div><dt>Problem</dt><dd>Employees paste API keys, customer data and client names into ChatGPT, Claude and Perplexity — and most DLP tools fix that by routing every prompt through yet another vendor&#39;s cloud.</dd></div>
+              <div><dt>Solution</dt><dd>A browser extension that scans each outbound prompt and file upload on the device. Secrets are hard-redacted; client and project names become pseudonyms that are restored in the AI&#39;s reply, so the conversation stays usable.</dd></div>
+              <div class="result"><dt>Highlights</dt><dd>Zero network calls and no backend to breach, fail-closed if a scan can&#39;t run, and deployable across a fleet through Google Admin, Intune or GPO.</dd></div>
+            </dl>
+            <div class="project-tags"><span>Data-Leak Prevention</span><span>On-device</span><span>Enterprise Deployment</span></div>
+          </article>
+
+          <article class="project spot">
+            <div class="project-top">
+              <span class="project-idx">02</span>
+              <span class="project-stack">Python · Signed webhooks</span>
+            </div>
+            <h3>LeadFlow: Secure Lead Automation</h3>
+            <dl class="project-meta">
+              <div><dt>Problem</dt><dd>Small service businesses want instant lead follow-up, but most automation tools message customers on their own, with little control over consent or who can see which data.</dd></div>
+              <div><dt>Solution</dt><dd>Captures leads through HMAC-signed webhooks, scores them with explainable rules, and drafts follow-ups that a person approves before anything is sent.</dd></div>
+              <div class="result"><dt>Highlights</dt><dd>Replay and duplicate-request protection, tenant-isolated data backed by automated tests, consent and opt-out enforcement, a global kill switch and a full audit trail.</dd></div>
+            </dl>
+            <div class="project-tags"><span>Lead Automation</span><span>Human-in-the-loop</span><span>Audit Trail</span></div>
+            <a class="project-link" href="https://github.com/MehmoodBhutta/LeadFlow-Dashboard" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </article>
+
+          <article class="project spot">
+            <div class="project-top">
+              <span class="project-idx">03</span>
+              <span class="project-stack">n8n + Slack · Open source</span>
+            </div>
+            <h3>Workflow Sentinel: n8n Monitoring</h3>
+            <dl class="project-meta">
+              <div><dt>Problem</dt><dd>Self-hosted n8n workflows fail silently — nobody notices until a client asks why their report never arrived.</dd></div>
+              <div><dt>Solution</dt><dd>Three importable workflows: an instant Slack alert naming the failed node and error, a 5-minute watchdog that catches what error triggers miss and alerts exactly once, and a daily success-rate digest.</dd></div>
+              <div class="result"><dt>Result</dt><dd>Extracted from a production setup running 10+ workflows on self-hosted AWS: 12 months with zero unplanned downtime and about 60% fewer incidents.</dd></div>
+            </dl>
+            <div class="project-tags"><span>System Monitoring</span><span>Slack Alerts</span><span>Open Source</span></div>
+            <a class="project-link" href="https://github.com/MehmoodBhutta/workflow-sentinel" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </article>
+
+          <article class="project spot">
+            <div class="project-top">
+              <span class="project-idx">04</span>
+              <span class="project-stack">Python · AST-aware RAG</span>
+            </div>
+            <h3>Codebase RAG: Chat With Your Repo</h3>
+            <dl class="project-meta">
+              <div><dt>Problem</dt><dd>Engineers lose hours tracing how a feature works or where an error comes from, and generic RAG chops source code into meaningless fragments.</dd></div>
+              <div><dt>Solution</dt><dd>Splits a repository into whole functions and classes with tree-sitter, embeds them locally into a FAISS index, and answers questions with file-and-line citations — plus bug localization and PR blast-radius summaries.</dd></div>
+              <div class="result"><dt>Highlights</dt><dd>Embeddings run on your own machine and the LLM sits behind a single swappable client, so it can be pointed at a private model.</dd></div>
+            </dl>
+            <div class="project-tags"><span>RAG</span><span>Developer Tools</span><span>Local Embeddings</span></div>
+            <a class="project-link" href="https://github.com/MehmoodBhutta/CodeBaseRAG" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </article>
+
+<article class="project spot">
+            <div class="project-top">
+              <span class="project-idx">05</span>
               <span class="project-stack">n8n + Webhooks</span>
             </div>
             <h3>Reddit Social Listening & Lead Routing</h3>
@@ -389,37 +448,9 @@
             <div class="project-tags"><span>Lead Generation</span><span>CRM Routing</span><span>Sentiment Analysis</span></div>
           </article>
 
-          <article class="project spot">
+<article class="project spot">
             <div class="project-top">
-              <span class="project-idx">02</span>
-              <span class="project-stack">Python + Web Scraping</span>
-            </div>
-            <h3>Automated Technical SEO Auditor</h3>
-            <dl class="project-meta">
-              <div><dt>Problem</dt><dd>SEO teams were manually auditing hundreds of client web pages to check for basic compliance like H1 tags and schema markup, burning billable hours.</dd></div>
-              <div><dt>Solution</dt><dd>A bulk auditing pipeline that automatically scans lists of URLs and instantly flags missing H1s, category optimization errors, and missing Product/FAQ schemas.</dd></div>
-              <div class="result"><dt>Result</dt><dd>Turned a three-day manual website audit into an automated report that runs in under two minutes, freeing analysts for billable work.</dd></div>
-            </dl>
-            <div class="project-tags"><span>Technical SEO</span><span>Automated Auditing</span><span>Data Parsing</span></div>
-          </article>
-
-          <article class="project spot">
-            <div class="project-top">
-              <span class="project-idx">03</span>
-              <span class="project-stack">Data Scraping + Analytics</span>
-            </div>
-            <h3>YouTube Audience Intelligence Engine</h3>
-            <dl class="project-meta">
-              <div><dt>Problem</dt><dd>Content creators and agencies were spending hours manually watching videos and scrolling through comments to find content gaps.</dd></div>
-              <div><dt>Solution</dt><dd>A bulk scraping engine that instantly extracts highly-targeted video metadata, competitor metrics, and exact viewer questions by topic or channel.</dd></div>
-              <div class="result"><dt>Result</dt><dd>Reduced market research time by 90% and provided data-backed content strategies based on what audiences are actually asking.</dd></div>
-            </dl>
-            <div class="project-tags"><span>Market Research</span><span>Data Extraction</span><span>Content Strategy</span></div>
-          </article>
-
-          <article class="project spot">
-            <div class="project-top">
-              <span class="project-idx">04</span>
+              <span class="project-idx">06</span>
               <span class="project-stack">Data Pipeline + PostgreSQL</span>
             </div>
             <h3>Cross-Platform Reporting Automation</h3>
@@ -431,23 +462,9 @@
             <div class="project-tags"><span>Data Centralization</span><span>ETL Pipeline</span><span>Analytics</span></div>
           </article>
 
-          <article class="project spot">
+<article class="project spot">
             <div class="project-top">
-              <span class="project-idx">05</span>
-              <span class="project-stack">n8n + Google Sheets</span>
-            </div>
-            <h3>Competitor Gap Analysis Tracker</h3>
-            <dl class="project-meta">
-              <div><dt>Problem</dt><dd>SEO agencies were manually checking AI search engines daily to track client brand visibility, which was slow and prone to human error.</dd></div>
-              <div><dt>Solution</dt><dd>A background tracking system that automatically queries search engines daily and logs competitor gaps directly into a live Google Sheet.</dd></div>
-              <div class="result"><dt>Result</dt><dd>Saved 12 hours of manual tracking per week and unlocked real-time visibility reporting for agency clients.</dd></div>
-            </dl>
-            <div class="project-tags"><span>Data Logging</span><span>Google Workspace</span></div>
-          </article>
-
-          <article class="project spot">
-            <div class="project-top">
-              <span class="project-idx">06</span>
+              <span class="project-idx">07</span>
               <span class="project-stack">Automation + AI</span>
             </div>
             <h3>Automated Market Research Agent</h3>
@@ -459,21 +476,7 @@
             <div class="project-tags"><span>Web Scraping</span><span>AI Synthesis</span><span>Reporting</span></div>
           </article>
 
-          <article class="project spot">
-            <div class="project-top">
-              <span class="project-idx">07</span>
-              <span class="project-stack">n8n + Slack</span>
-            </div>
-            <h3>Automated Error Recovery & Alerting</h3>
-            <dl class="project-meta">
-              <div><dt>Problem</dt><dd>Internal company workflows were failing silently, causing missed client deliverables and stalled operations.</dd></div>
-              <div><dt>Solution</dt><dd>An automated safety net that catches workflow errors in real-time, attempts auto-recovery, and alerts the team via Slack if human intervention is needed.</dd></div>
-              <div class="result"><dt>Result</dt><dd>Eliminated silent operational failures and reduced manual dashboard monitoring to zero.</dd></div>
-            </dl>
-            <div class="project-tags"><span>System Monitoring</span><span>Slack Integration</span></div>
-          </article>
-
-          <article class="project spot">
+<article class="project spot">
             <div class="project-top">
               <span class="project-idx">08</span>
               <span class="project-stack">Python + Internal Wiki</span>
@@ -731,7 +734,7 @@
           </details>
           <details class="faq-item">
             <summary>What kind of work can Tessox automate?</summary>
-            <p>Lead routing, reporting, research, data entry, support triage and other repetitive operations. Past projects include Reddit social listening with CRM lead routing, automated technical SEO audits, YouTube audience research, cross-platform reporting into PostgreSQL, competitor tracking, and workflow error recovery with Slack alerts.</p>
+            <p>Lead routing, reporting, research, data entry, support triage and other repetitive operations. Past work includes an on-device AI data-leak prevention browser extension, privacy-first lead automation with human approval, n8n monitoring with Slack alerts, code-aware RAG over internal repositories, Reddit social listening with CRM lead routing, and cross-platform reporting into PostgreSQL.</p>
           </details>
           <details class="faq-item">
             <summary>Which tools and platforms do you build with?</summary>
