@@ -15,7 +15,7 @@ Contact: hello@tessox.com, or the enquiry form at https://tessox.com/#contact (r
 
 ## Selected work
 
-- [AI Data-Leak Prevention Extension](https://tessox.com/#work): Browser extension that scans prompts and file uploads to ChatGPT, Claude and Perplexity on the device, redacting secrets and pseudonymizing client names. Zero network calls, no backend, fail-closed, deployable via Google Admin, Intune or GPO.
+- [Tessox AI DLP](https://zaryabdaha11.github.io/mk-labs-ai-dlp-marketingSite/): Browser extension that scans prompts and file uploads to ChatGPT, Claude and Perplexity on the device, redacting secrets and pseudonymizing client names. Zero network calls, no backend, fail-closed, deployable via Google Admin, Intune or GPO.
 - [LeadFlow](https://github.com/MehmoodBhutta/LeadFlow-Dashboard): Privacy-first lead automation with HMAC-signed webhooks, explainable scoring, human approval before any message is sent, tenant isolation and a full audit trail.
 - [Workflow Sentinel](https://github.com/MehmoodBhutta/workflow-sentinel): Open-source n8n monitoring kit with instant Slack alerts, a deduplicating watchdog and a daily health digest. From a production setup of 10+ workflows: 12 months with zero unplanned downtime and about 60% fewer incidents.
 - [Codebase RAG](https://github.com/MehmoodBhutta/CodeBaseRAG): Code-aware RAG that chunks repositories by function and class with tree-sitter, embeds locally, and answers with file-and-line citations, plus bug localization and PR summaries.
