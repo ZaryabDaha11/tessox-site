@@ -15,10 +15,10 @@ Contact: hello@tessox.com, or the enquiry form at https://tessox.com/#contact (r
 
 ## Selected work
 
-- [Tessox AI DLP](https://zaryabdaha11.github.io/mk-labs-ai-dlp-marketingSite/): Browser extension that scans prompts and file uploads to ChatGPT, Claude and Perplexity on the device, redacting secrets and pseudonymizing client names. Zero network calls, no backend, fail-closed, deployable via Google Admin, Intune or GPO.
-- [LeadFlow](https://github.com/MehmoodBhutta/LeadFlow-Dashboard): Privacy-first lead automation with HMAC-signed webhooks, explainable scoring, human approval before any message is sent, tenant isolation and a full audit trail.
-- [Workflow Sentinel](https://github.com/MehmoodBhutta/workflow-sentinel): Open-source n8n monitoring kit with instant Slack alerts, a deduplicating watchdog and a daily health digest. From a production setup of 10+ workflows: 12 months with zero unplanned downtime and about 60% fewer incidents.
-- [Codebase RAG](https://github.com/MehmoodBhutta/CodeBaseRAG): Code-aware RAG that chunks repositories by function and class with tree-sitter, embeds locally, and answers with file-and-line citations, plus bug localization and PR summaries.
+- [Tessox AI DLP](https://tessox.com/#work): Browser extension that scans prompts and file uploads to ChatGPT, Claude and Perplexity on the device, redacting secrets and pseudonymizing client names. Zero network calls, no backend, fail-closed, deployable via Google Admin, Intune or GPO.
+- [LeadFlow](https://tessox.com/#work): Privacy-first lead automation with HMAC-signed webhooks, explainable scoring, human approval before any message is sent, tenant isolation and a full audit trail.
+- [Workflow Sentinel](https://tessox.com/#work): Open-source n8n monitoring kit with instant Slack alerts, a deduplicating watchdog and a daily health digest. From a production setup of 10+ workflows: 12 months with zero unplanned downtime and about 60% fewer incidents.
+- [Codebase RAG](https://tessox.com/#work): Code-aware RAG that chunks repositories by function and class with tree-sitter, embeds locally, and answers with file-and-line citations, plus bug localization and PR summaries.
 - [Reddit Social Listening & Lead Routing](https://tessox.com/#work): n8n pipeline that scans forums, scores intent and pushes qualified leads to the CRM. Replaced 20+ hours of weekly manual reading.
 - [Cross-Platform Reporting Automation](https://tessox.com/#work): Pulls Shopify, GA4 and CRM data into one PostgreSQL database. Saved 15 hours a week and let the agency handle 5x more clients without hiring.
 - [Automated Market Research Agent](https://tessox.com/#work): Multi-source research synthesised into an executive report. A 3-day task became a 30-second process.

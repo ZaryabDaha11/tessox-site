@@ -305,8 +305,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .project-meta .result dt { color: var(--accent); }
 .project-meta .result dd { color: var(--text); font-weight: 500; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-.project-link { align-self: flex-start; margin-top: 16px; font-size: .85rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-strong); transition: border-color .2s, color .2s; }
-.project-link:hover { border-color: var(--accent); color: var(--accent); }
 .project-tags span { font-size: .74rem; color: var(--text); background: rgba(255, 255, 255, .04); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
 
 /* Case studies */
