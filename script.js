@@ -68,7 +68,6 @@ Send any questions to sarah.jones@acme-corp.com`;
 const input = document.getElementById("demoInput");
 const output = document.getElementById("demoOutput");
 const status = document.getElementById("demoStatus");
-const findingsEl = document.getElementById("demoFindings");
 
 const escapeHtml = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -85,40 +84,46 @@ function scan(text) {
   return hits.sort((a, b) => a.start - b.start);
 }
 
+// Each secret becomes a black bar naming what was removed.
 function render() {
   const text = input.value;
   const hits = scan(text);
   let html = "", pos = 0;
-  for (const h of hits) {
+  hits.forEach((h, i) => {
     html += escapeHtml(text.slice(pos, h.start));
-    html += `<span class="redacted">[${escapeHtml(h.label.toUpperCase())} REDACTED]</span>`;
+    html += `<span class="redacted" data-i="${i}">${escapeHtml(h.label)} removed</span>`;
     pos = h.end;
-  }
+  });
   html += escapeHtml(text.slice(pos));
   output.innerHTML = html || '<span class="muted">Nothing to send.</span>';
+  // Stagger for the page-load stamp (set through the CSSOM, which the CSP allows)
+  output.querySelectorAll(".redacted").forEach((el) => el.style.setProperty("--i", el.dataset.i));
 
   if (hits.length) {
-    status.textContent = `${hits.length} leak${hits.length > 1 ? "s" : ""} blocked`;
+    status.textContent = `${hits.length} secret${hits.length > 1 ? "s" : ""} stopped`;
     status.className = "status warn";
   } else {
-    status.textContent = "Clean";
+    status.textContent = "Safe to send";
     status.className = "status ok";
   }
 
-  const counts = {};
-  hits.forEach((h) => (counts[h.label] = (counts[h.label] || 0) + 1));
-  findingsEl.innerHTML = Object.entries(counts)
-    .map(([label, n]) => `<li>${escapeHtml(label)}${n > 1 ? ` ×${n}` : ""}</li>`)
-    .join("");
 }
 
+// The page's one orchestrated moment: on load, the bars stamp over the example's secrets in turn.
 input.value = EXAMPLE;
-input.addEventListener("input", render);
-document.getElementById("demoReset").addEventListener("click", () => {
-  input.value = EXAMPLE;
+output.classList.add("is-intro");
+render();
+input.addEventListener("input", () => {
+  output.classList.remove("is-intro");
   render();
 });
-render();
+document.getElementById("demoReset").addEventListener("click", () => {
+  input.value = EXAMPLE;
+  output.classList.remove("is-intro");
+  void output.offsetWidth; // restart the stamp animation
+  output.classList.add("is-intro");
+  render();
+});
 
 // Contact form → n8n webhook. Falls back to mailto if no webhook is set or it can't be reached.
 const CONTACT_WEBHOOK = "https://n8n-smartmarketer.duckdns.org/webhook/tessox-enquiry";
@@ -223,7 +228,7 @@ contactForm.addEventListener("submit", async (e) => {
   });
 
   contactSubmit.disabled = true;
-  contactSubmit.firstChild.textContent = "Sending… ";
+  contactSubmit.textContent = "Sending…";
   setStatus(null, "Sending your enquiry…");
 
   try {
@@ -236,131 +241,17 @@ contactForm.addEventListener("submit", async (e) => {
     // Tokens are single-use: get a fresh one for the next submission.
     if (turnstileWidget !== null) window.turnstile.reset(turnstileWidget);
     contactSubmit.disabled = false;
-    contactSubmit.firstChild.textContent = "Send enquiry ";
+    contactSubmit.textContent = "Send enquiry";
   }
 });
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Sticky nav background, scroll progress bar and active nav link
-const nav = document.getElementById("nav");
-const progress = document.getElementById("progress");
+// Underline the nav link for the section in view
 const navAnchors = [...navLinks.querySelectorAll('a[href^="#"]:not(.btn)')];
 const sections = navAnchors.map((a) => document.querySelector(a.getAttribute("href")));
-
-function onScroll() {
-  const y = window.scrollY;
-  nav.classList.toggle("scrolled", y > 10);
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-
+function markActive() {
   let current = -1;
-  sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < window.innerHeight * 0.4) current = i; });
+  sections.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top < window.innerHeight * 0.35) current = i; });
   navAnchors.forEach((a, i) => a.classList.toggle("active", i === current));
 }
-window.addEventListener("scroll", onScroll, { passive: true });
-onScroll();
-
-// Cursor spotlight on cards
-document.querySelectorAll(".spot").forEach((el) => {
-  el.addEventListener("pointermove", (e) => {
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
-  });
-});
-
-// Hero console: types out a looping log of automation runs
-const consoleBody = document.getElementById("consoleBody");
-const LOG = [
-  ["t", "09:00:00 ", "info", "▶ lead-routing · scanning forums"],
-  ["t", "09:00:41 ", "in", "brand mentions found → scoring intent"],
-  ["t", "09:00:44 ", "ok", "✓ qualified leads pushed to CRM"],
-  ["t", "09:15:00 ", "info", "▶ weekly-report · Shopify + GA4 + CRM"],
-  ["t", "09:15:12 ", "ok", "✓ synced to Postgres · report sent to Slack"],
-  ["t", "09:30:00 ", "info", "▶ invoice-sync · Stripe → QuickBooks"],
-  ["t", "09:30:04 ", "warn", "✕ failed: Stripe API timeout"],
-  ["t", "09:30:09 ", "ok", "✓ retried · recovered · alert sent to Slack"],
-  ["t", "09:45:00 ", "info", "▶ research-agent · drafting summary"],
-  ["t", "09:45:01 ", "warn", "✕ API key found in prompt context"],
-  ["t", "09:45:01 ", "ok", "✓ redacted before sending to LLM"],
-  ["t", "09:45:30 ", "ok", "✓ executive report delivered · 0 secrets leaked"],
-];
-
-function lineEl(parts) {
-  const span = document.createElement("span");
-  span.className = "ln";
-  for (let i = 0; i < parts.length; i += 2) {
-    const s = document.createElement("span");
-    s.className = parts[i];
-    s.textContent = parts[i + 1];
-    span.appendChild(s);
-  }
-  return span;
-}
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function runConsole() {
-  if (reduceMotion) {
-    LOG.forEach((l) => consoleBody.appendChild(lineEl(l)));
-    return;
-  }
-  const cursor = document.createElement("span");
-  cursor.className = "cursor";
-  for (;;) {
-    consoleBody.textContent = "";
-    for (const parts of LOG) {
-      const el = lineEl([parts[0], parts[1], parts[2], ""]);
-      consoleBody.appendChild(el);
-      const target = el.lastChild;
-      el.appendChild(cursor);
-      for (const ch of parts[3]) {
-        target.textContent += ch;
-        await sleep(parts[2] === "in" ? 22 : 12);
-      }
-      await sleep(parts[2] === "info" ? 500 : 280);
-    }
-    await sleep(4000);
-  }
-}
-runConsole();
-
-// Count-up stats
-function countUp(el) {
-  const end = +el.dataset.count, suffix = el.dataset.suffix || "";
-  if (reduceMotion) { el.textContent = end + suffix; return; }
-  const dur = 1400, t0 = performance.now();
-  const tick = (t) => {
-    const p = Math.min((t - t0) / dur, 1);
-    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix;
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
-
-// Reveal on scroll, staggered within each group
-const revealGroups = [
-  ".sec-head", ".cards > *", ".projects > *", ".cases > *", ".steps > *",
-  ".stack > *", ".team > *", ".stat", ".promise", ".demo", ".contact-panel",
-];
-const revealEls = [];
-revealGroups.forEach((sel) => {
-  document.querySelectorAll(sel).forEach((el, i) => {
-    el.classList.add("reveal");
-    el.style.setProperty("--d", `${(i % 4) * 0.08}s`);
-    revealEls.push(el);
-  });
-});
-
-const io = new IntersectionObserver(
-  (entries) => entries.forEach((en) => {
-    if (!en.isIntersecting) return;
-    en.target.classList.add("in");
-    en.target.querySelectorAll?.("[data-count]").forEach(countUp);
-    io.unobserve(en.target);
-  }),
-  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-);
-revealEls.forEach((el) => io.observe(el));
-
+window.addEventListener("scroll", markActive, { passive: true });
+markActive();

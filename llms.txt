@@ -5,51 +5,58 @@
 Website: https://tessox.com/
 LinkedIn: https://www.linkedin.com/company/tessox
 GitHub: https://github.com/tessox
-Contact: hello@tessox.com, or the enquiry form at https://tessox.com/#contact (reply within one business day)
+Contact: hello@tessox.com, or the enquiry form on the homepage (reply within one business day).
 
-## Services
+## Site
 
-Core services:
+- [Homepage](https://tessox.com/): Services, work, process, team, FAQ and contact form, all on one page.
+- [Live leak-guard demo](https://tessox.com/#demo): Paste text and see which secrets would be redacted; runs in the browser, nothing is sent.
+- [Contact](https://tessox.com/#contact): Enquiry form and email address.
+- [Privacy policy](https://tessox.com/privacy.html): What the contact form collects, who processes it, and how to have it deleted.
 
-- [AI Automation](https://tessox.com/#services): Agentic, multi-step workflows and integrations; CRM, email and internal-tool automation; monitoring, retries and clear handover documentation.
-- [Automation Repair](https://tessox.com/#services): Audits of existing Zapier, Make and n8n workflows that keep failing; root-cause fixes, error handling and retries; monitoring with Slack alerts and a daily health report.
-- [AI Data-Leak Prevention](https://tessox.com/#services): Tessox AI DLP, a browser extension that detects and redacts API keys, passwords and personal data on the device before a prompt reaches ChatGPT, Claude or Perplexity, deployable fleet-wide via Google Admin, Intune or GPO; plus leak guards inside clients' own AI workflows. A live demo runs in the browser at https://tessox.com/#demo.
+## Core services
 
-Also available:
+- [AI automation](https://tessox.com/#services): Agentic, multi-step workflows and integrations; CRM, email and internal-tool automation; monitoring, retries and clear handover documentation.
+- [Fixing broken automations](https://tessox.com/#services): Audits of existing Zapier, Make and n8n workflows that keep failing; root-cause fixes, error handling and retries; monitoring with Slack alerts and a daily health report.
+- [AI data-leak prevention](https://tessox.com/#services): Tessox AI DLP, a browser extension that detects and redacts API keys, passwords and personal data on the device before a prompt reaches ChatGPT, Claude or Perplexity, deployable fleet-wide via Google Admin, Intune or GPO; plus leak guards inside clients' own AI workflows.
+
+## Also available
 
 - [Self-hosted n8n](https://tessox.com/#services): n8n installed and maintained on a client's own server or cloud account (Docker, SSL, backups, updates, monitoring). No per-task pricing; workflow data stays on infrastructure the client controls.
-- [Offline LLMs](https://tessox.com/#services): Private language models on a client's own machines; retrieval (RAG) over internal documents; air-gapped and on-prem setups. Data never leaves the client's network and there is no per-token bill.
+- [Offline LLMs](https://tessox.com/#services): Private language models on a client's own machines; retrieval over internal documents; air-gapped and on-prem setups. Data stays on infrastructure the client controls and there is no per-token bill.
 
-## Selected work
+## Work
 
-- [Tessox AI DLP](https://tessox.com/#work): Browser extension that scans prompts and file uploads to ChatGPT, Claude and Perplexity on the device, redacting secrets and pseudonymizing client names. Zero network calls, no backend, fail-closed, deployable via Google Admin, Intune or GPO.
-- [LeadFlow](https://tessox.com/#work): Privacy-first lead automation with HMAC-signed webhooks, explainable scoring, human approval before any message is sent, tenant isolation and a full audit trail.
-- [Workflow Sentinel](https://tessox.com/#work): Open-source n8n monitoring kit with instant Slack alerts, a deduplicating watchdog and a daily health digest. From a production setup of 10+ workflows: 12 months with zero unplanned downtime and about 60% fewer incidents.
-- [Codebase RAG](https://tessox.com/#work): Code-aware RAG that chunks repositories by function and class with tree-sitter, embeds locally, and answers with file-and-line citations, plus bug localization and PR summaries.
-- [Reddit Social Listening & Lead Routing](https://tessox.com/#work): n8n pipeline that scans forums, scores intent and pushes qualified leads to the CRM. Replaced 20+ hours of weekly manual reading.
-- [Cross-Platform Reporting Automation](https://tessox.com/#work): Pulls Shopify, GA4 and CRM data into one PostgreSQL database. Saved 15 hours a week and let the agency handle 5x more clients without hiring.
-- [Automated Market Research Agent](https://tessox.com/#work): Multi-source research synthesised into an executive report. A 3-day task became a 30-second process.
-- [Enterprise Knowledge Retrieval](https://tessox.com/#work): Search agent over internal documentation. Saved about 4 hours per employee per week.
-- Case studies (https://tessox.com/#case-studies): an automated technical SEO auditor (audits from three days to under two minutes) and a YouTube audience intelligence engine (market research time cut by 90%).
+- [Tessox AI DLP](https://tessox.com/#work): Our product. Scans prompts and file uploads to ChatGPT, Claude and Perplexity on the device, redacting secrets and pseudonymizing client names. Zero network calls, no backend, fail-closed.
+- [LeadFlow](https://tessox.com/#work): Our product. Lead follow-up with signed webhooks, explainable scoring and human approval before any message is sent; tenant isolation and a full audit trail.
+- [Workflow Sentinel](https://tessox.com/#work): Open-source n8n monitoring kit: instant Slack alerts, a deduplicating watchdog and a daily health digest. From a production setup of 10+ workflows: 12 months with zero unplanned downtime and about 60% fewer incidents.
+- [Codebase RAG](https://tessox.com/#work): Open-source, code-aware RAG that answers questions about a repository with file-and-line citations.
+- [Reddit lead routing](https://tessox.com/#work): Client work. n8n pipeline that scans forums, scores intent and pushes qualified leads to the CRM; replaced 20+ hours of weekly manual reading.
+- [Cross-platform reporting](https://tessox.com/#work): Client work. Shopify, GA4 and CRM data in one PostgreSQL database; saved 15 hours a week and let the agency handle five times as many clients without hiring.
+- [Market research agent](https://tessox.com/#work): Client work. Multi-source research written up as an executive report; a three-day task became a 30-second run.
+- [Internal knowledge search](https://tessox.com/#work): Client work. Search agent over company documentation; about 4 hours saved per employee per week.
+- [Automated technical SEO auditor](https://tessox.com/#case-studies): Case study. Website audits went from three days to under two minutes.
+- [YouTube audience intelligence](https://tessox.com/#case-studies): Case study. Research time per content plan cut by 90%.
 
-## How an engagement works
+## How a project runs
 
-1. Discovery call: map the workflow, the data involved, and where AI genuinely helps.
-2. Proposal: clear scope, timeline and fixed price; security and privacy requirements agreed up front.
-3. Build & test: weekly check-ins and working demos, tested against real data and edge cases.
-4. Handover & support: documentation, team training, and ongoing support in production.
-
-Clients own everything: full source code, documentation and credentials are handed over.
+- [Process](https://tessox.com/#process): Discovery call, proposal with clear scope, timeline and fixed price, build and test with weekly demos, then handover and support. Clients receive the full source code, documentation and credentials.
 
 ## Stack
 
-n8n, Make, Zapier, Temporal, Python, Node.js, TypeScript, PostgreSQL, Redis, Docker; LLMs from OpenAI, Anthropic and Gemini, plus open models (Qwen) run locally with Ollama and llama.cpp; AWS, GCP, Linux.
+- [Tools we build with](https://tessox.com/#faq): n8n, Make, Zapier, Python, Node.js, PostgreSQL and Redis; LLMs from OpenAI, Anthropic and Gemini, or open models running on the client's own hardware.
 
 ## Team
 
-- Zaryab Khan — Co-Founder & Lead AI Automation Engineer. Builds automation pipelines, offline LLM deployments and AI security tooling. https://www.linkedin.com/in/zaryab-khan-/
-- Mehmood Bhutta — Co-Founder & Lead AI Automation Engineer. Designs and ships AI automation workflows and leads client partnerships. https://www.linkedin.com/in/mehmood-jb/
+- [Zaryab Khan](https://www.linkedin.com/in/zaryab-khan-/): Co-Founder & Lead AI Automation Engineer. Builds automation pipelines, offline LLM deployments and AI security tooling, including Tessox AI DLP.
+- [Mehmood Bhutta](https://www.linkedin.com/in/mehmood-jb/): Co-Founder & Lead AI Automation Engineer. Designs and ships automation workflows and leads client partnerships.
 
 ## About the name
 
-Tessox fuses the tesseract (the four-dimensional cube: infinite energy, perfectly contained) with onyx (matte black and impenetrable) — automations that never stop, and systems that never leak.
+Tessox joins tesseract, the four-dimensional cube that holds endless energy inside a closed shape, with onyx, a black stone nothing passes through: automations that keep running, and systems that don't leak.
+
+## Optional
+
+- [Tessox on LinkedIn](https://www.linkedin.com/company/tessox): Company page.
+- [Tessox on GitHub](https://github.com/tessox): Organization profile.
+

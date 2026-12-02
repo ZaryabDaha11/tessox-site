@@ -6,7 +6,7 @@
   <!-- Security: only this site may run code, load assets or receive data; nothing third-party -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://n8n-smartmarketer.duckdns.org; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Tessox — AI Automation Agency</title>
+  <title>Tessox — AI Automation, Repair &amp; Data-Leak Prevention</title>
   <meta name="description" content="Tessox is an AI automation agency. We build AI automations, fix the ones that keep breaking, and stop company data leaking into AI tools.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -16,184 +16,318 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <!-- Structured data: tells search engines who Tessox is (data only, not executed, so CSP is unaffected) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://tessox.com/#org",
-        "name": "Tessox",
-        "legalName": "Tessox Labs",
-        "alternateName": "Tessox Labs",
-        "url": "https://tessox.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://tessox.com/logo.png",
-          "width": 512,
-          "height": 512
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tessox.com/#org",
+      "name": "Tessox",
+      "legalName": "Tessox Labs",
+      "alternateName": "Tessox Labs",
+      "url": "https://tessox.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://tessox.com/#logo",
+        "url": "https://tessox.com/logo.png",
+        "contentUrl": "https://tessox.com/logo.png",
+        "width": 512,
+        "height": 512,
+        "caption": "Tessox"
+      },
+      "image": "https://tessox.com/og-image.png",
+      "description": "Tessox is an AI automation agency. We build AI automations, fix the ones that keep breaking, and stop company data leaking into AI tools.",
+      "slogan": "Automations that don't break. AI that doesn't leak.",
+      "knowsAbout": [
+        "AI automation",
+        "Workflow automation",
+        "Automation repair",
+        "AI data-leak prevention",
+        "n8n",
+        "Self-hosted n8n",
+        "Offline LLMs",
+        "AI agents"
+      ],
+      "founder": [
+        {
+          "@id": "https://tessox.com/#zaryab"
         },
-        "image": "https://tessox.com/og-image.png",
-        "description": "Tessox is an AI automation agency. We build AI automations, fix the ones that keep breaking, and stop company data leaking into AI tools.",
-        "knowsAbout": [
-          "AI automation",
-          "Workflow automation",
-          "Automation repair",
-          "n8n",
-          "Self-hosted n8n",
-          "AI agents",
-          "Offline LLMs",
-          "AI data-leak prevention"
-        ],
-        "founder": [
-          {
-            "@id": "https://tessox.com/#zaryab"
-          },
-          {
-            "@id": "https://tessox.com/#mehmood"
-          }
-        ],
-        "sameAs": [
-          "https://www.linkedin.com/company/tessox",
-          "https://github.com/tessox"
-        ],
-        "email": "hello@tessox.com",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "sales",
-          "email": "hello@tessox.com",
-          "url": "https://tessox.com/#contact",
-          "availableLanguage": [
-            "English"
-          ]
+        {
+          "@id": "https://tessox.com/#mehmood"
         }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://tessox.com/#zaryab",
-        "name": "Zaryab Khan",
-        "jobTitle": "Co-Founder & Lead AI Automation Engineer",
-        "worksFor": {
-          "@id": "https://tessox.com/#org"
-        },
-        "image": "https://tessox.com/zaryab.jpg",
-        "sameAs": [
-          "https://www.linkedin.com/in/zaryab-khan-/",
-          "https://github.com/ZaryabDaha11"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/tessox",
+        "https://github.com/tessox"
+      ],
+      "email": "hello@tessox.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@tessox.com",
+        "url": "https://tessox.com/#contact",
+        "availableLanguage": [
+          "English"
         ]
       },
-      {
-        "@type": "Person",
-        "@id": "https://tessox.com/#mehmood",
-        "name": "Mehmood Bhutta",
-        "jobTitle": "Co-Founder & Lead AI Automation Engineer",
-        "worksFor": {
-          "@id": "https://tessox.com/#org"
-        },
-        "image": "https://tessox.com/mehmood.jpg",
-        "sameAs": [
-          "https://www.linkedin.com/in/mehmood-jb/",
-          "https://github.com/MehmoodBhutta"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://tessox.com/#website",
-        "url": "https://tessox.com/",
-        "name": "Tessox",
-        "alternateName": "Tessox Labs",
-        "publisher": {
-          "@id": "https://tessox.com/#org"
-        },
-        "inLanguage": "en"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://tessox.com/#faq",
-        "mainEntity": [
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Tessox services",
+        "itemListElement": [
           {
-            "@type": "Question",
-            "name": "What is Tessox?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Tessox (Tessox Labs) is an AI automation agency founded by Zaryab Khan and Mehmood Bhutta. We build AI automations that take repetitive work off your team, fix automations that keep breaking, and stop API keys, credentials and customer data leaking into AI tools."
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://tessox.com/#service-automation"
             }
           },
           {
-            "@type": "Question",
-            "name": "What kind of work can Tessox automate?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Lead routing, reporting, research, data entry, support triage and other repetitive operations. Past work includes an on-device AI data-leak prevention browser extension, privacy-first lead automation with human approval, n8n monitoring with Slack alerts, code-aware RAG over internal repositories, Reddit social listening with CRM lead routing, and cross-platform reporting into PostgreSQL."
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://tessox.com/#service-repair"
             }
           },
           {
-            "@type": "Question",
-            "name": "Can you fix automations that keep breaking?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. We audit existing Zapier, Make and n8n workflows, find out why they fail, fix the root causes with proper error handling and retries, and add monitoring with Slack alerts and a daily health report, so failures reach you before they reach your clients."
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://tessox.com/#service-dlp"
             }
           },
           {
-            "@type": "Question",
-            "name": "Do you set up self-hosted n8n?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. We install and maintain n8n on your own server or cloud account with Docker, SSL, backups, updates and monitoring. You avoid per-task pricing and your workflow data stays on infrastructure you control."
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://tessox.com/#service-n8n"
             }
           },
           {
-            "@type": "Question",
-            "name": "Which tools and platforms do you build with?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Mainly n8n, Make, Zapier, Python and Node.js, with PostgreSQL and Redis for data, and LLMs from OpenAI, Anthropic and Gemini — or open models running on your own hardware. We pick the stack that fits your systems."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can we use AI without sending our data to the cloud?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. We deploy offline LLMs on your own servers or machines, including retrieval over internal documents and air-gapped setups, so confidential data never leaves your network and there is no per-token bill."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do you keep company data safe in AI workflows?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every system is secure by default. Our leak guard detects and redacts API keys, passwords, connection strings and personal data before a prompt reaches any external model, and we add audit logging and usage policies where needed."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does a project with Tessox work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Four steps: a discovery call to map the workflow and data, a proposal with clear scope, timeline and a fixed price, a build-and-test phase with weekly check-ins and working demos, then handover with documentation, team training and ongoing support."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Who owns the automations you build?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You do. We hand over the full source code, documentation and credentials to your team."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I start a project?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Book a discovery call or send an enquiry through the contact form at tessox.com. We reply within one business day."
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://tessox.com/#service-offline-llm"
             }
           }
         ]
       }
-    ]
-  }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://tessox.com/#service-automation",
+      "name": "AI automation",
+      "serviceType": "AI automation",
+      "description": "We turn repetitive work into pipelines that run without babysitting: lead routing, reporting, research, data entry and support triage. AI agents and multi-step workflows; CRM, email and internal-tool automation; monitoring, retries and handover docs.",
+      "provider": {
+        "@id": "https://tessox.com/#org"
+      },
+      "url": "https://tessox.com/#services"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://tessox.com/#service-repair",
+      "name": "Fixing broken automations",
+      "serviceType": "Automation repair",
+      "description": "Audit of Zapier, Make and n8n workflows that keep failing; root-cause fixes, retries and error handling; Slack alerts and a daily health report.",
+      "provider": {
+        "@id": "https://tessox.com/#org"
+      },
+      "url": "https://tessox.com/#services"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://tessox.com/#service-dlp",
+      "name": "AI data-leak prevention",
+      "serviceType": "AI data-leak prevention",
+      "description": "Tessox AI DLP, our browser extension, catches API keys, passwords and client data on the device before they reach ChatGPT, Claude or Perplexity. Company-wide rollout via Google Admin, Intune or GPO, plus leak guards inside your own AI workflows.",
+      "provider": {
+        "@id": "https://tessox.com/#org"
+      },
+      "url": "https://tessox.com/#services"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://tessox.com/#service-n8n",
+      "name": "Self-hosted n8n",
+      "serviceType": "Self-hosted n8n setup and maintenance",
+      "description": "n8n on your own server or cloud account, with SSL, backups, updates and monitoring. No per-task pricing, and your workflow data stays with you.",
+      "provider": {
+        "@id": "https://tessox.com/#org"
+      },
+      "url": "https://tessox.com/#services"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://tessox.com/#service-offline-llm",
+      "name": "Offline LLMs",
+      "serviceType": "Private, offline language model deployment",
+      "description": "Private language models on your own machines, including search over internal documents and air-gapped setups. Your data stays on infrastructure you control.",
+      "provider": {
+        "@id": "https://tessox.com/#org"
+      },
+      "url": "https://tessox.com/#services"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tessox.com/#zaryab",
+      "name": "Zaryab Khan",
+      "jobTitle": "Co-Founder & Lead AI Automation Engineer",
+      "description": "Builds the automation pipelines, offline LLM deployments and AI security tooling, including Tessox AI DLP.",
+      "url": "https://tessox.com/#team",
+      "image": "https://tessox.com/zaryab.jpg",
+      "worksFor": {
+        "@id": "https://tessox.com/#org"
+      },
+      "knowsAbout": [
+        "AI automation",
+        "Offline LLMs",
+        "AI data-leak prevention"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/zaryab-khan-/",
+        "https://github.com/ZaryabDaha11"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://tessox.com/#mehmood",
+      "name": "Mehmood Bhutta",
+      "jobTitle": "Co-Founder & Lead AI Automation Engineer",
+      "description": "Designs and ships the automation workflows and leads client partnerships.",
+      "url": "https://tessox.com/#team",
+      "image": "https://tessox.com/mehmood.jpg",
+      "worksFor": {
+        "@id": "https://tessox.com/#org"
+      },
+      "knowsAbout": [
+        "AI automation",
+        "Workflow automation"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/mehmood-jb/",
+        "https://github.com/MehmoodBhutta"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tessox.com/#website",
+      "url": "https://tessox.com/",
+      "name": "Tessox",
+      "alternateName": "Tessox Labs",
+      "publisher": {
+        "@id": "https://tessox.com/#org"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://tessox.com/#webpage",
+      "url": "https://tessox.com/",
+      "name": "Tessox — AI Automation, Repair & Data-Leak Prevention",
+      "description": "Tessox is an AI automation agency. We build AI automations, fix the ones that keep breaking, and stop company data leaking into AI tools.",
+      "isPartOf": {
+        "@id": "https://tessox.com/#website"
+      },
+      "about": {
+        "@id": "https://tessox.com/#org"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://tessox.com/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "hasPart": {
+        "@id": "https://tessox.com/#faq"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tessox.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Tessox?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tessox (Tessox Labs) is an AI automation agency founded by Zaryab Khan and Mehmood Bhutta. We build AI automations that take repetitive work off your team, fix automations that keep breaking, and stop API keys, credentials and customer data leaking into AI tools."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What kind of work can Tessox automate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lead routing, reporting, research, data entry, support triage and other repetitive operations. Past work includes an on-device AI data-leak prevention browser extension, privacy-first lead automation with human approval, n8n monitoring with Slack alerts, code-aware RAG over internal repositories, Reddit social listening with CRM lead routing, and cross-platform reporting into PostgreSQL."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you fix automations that keep breaking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We audit existing Zapier, Make and n8n workflows, find out why they fail, fix the root causes with proper error handling and retries, and add monitoring with Slack alerts and a daily health report, so failures reach you before they reach your clients."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you set up self-hosted n8n?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We install and maintain n8n on your own server or cloud account with Docker, SSL, backups, updates and monitoring. You avoid per-task pricing and your workflow data stays on infrastructure you control."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which tools and platforms do you build with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mainly n8n, Make, Zapier, Python and Node.js, with PostgreSQL and Redis for data, and LLMs from OpenAI, Anthropic and Gemini — or open models running on your own hardware. We pick the stack that fits your systems."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we use AI without sending our data to the cloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We deploy offline LLMs on your own servers or machines, including retrieval over internal documents and air-gapped setups, so confidential data stays on infrastructure you control and there is no per-token bill."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you keep company data safe in AI workflows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We design every system with security defaults. Our leak guard detects and redacts API keys, passwords, connection strings and personal data before a prompt reaches any external model, and we add audit logging and usage policies where needed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does a project with Tessox work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four steps: a discovery call to map the workflow and data, a proposal with clear scope, timeline and a fixed price, a build-and-test phase with weekly check-ins and working demos, then handover with documentation, team training and ongoing support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who owns the automations you build?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You do. We hand over the full source code, documentation and credentials to your team."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I start a project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send an enquiry through the contact form at tessox.com, or email hello@tessox.com. We reply within one business day and set up a discovery call from there."
+          }
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://tessox.com/#webpage"
+      }
+    }
+  ]
+}
   </script>
 
   <!-- Link previews (LinkedIn, WhatsApp, Slack, X, iMessage) -->
@@ -205,566 +339,326 @@
   <meta property="og:image" content="https://tessox.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tessox — Automate the busywork. Get your team's hours back.">
+  <meta property="og:image:alt" content="Tessox: Automations that don't break. AI that doesn't leak.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tessox — AI Automation Agency">
   <meta name="twitter:description" content="Automations that don't break. AI that doesn't leak. AI automation, automation repair and AI data-leak prevention.">
   <meta name="twitter:image" content="https://tessox.com/og-image.png">
   <!-- Fonts are self-hosted so the page never waits on a third-party server -->
-  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <div class="ambient" aria-hidden="true">
-  </div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav" id="nav">
-    <div class="wrap nav-inner">
-      <a href="#top" class="logo"><img class="logo-icon" src="favicon.svg" alt="" width="36" height="36"> Tessox</a>
-      <nav class="nav-links" id="navLinks">
+  <header class="site-head" id="nav">
+    <div class="wrap head-inner">
+      <a href="#top" class="brand"><img src="favicon.svg" alt="" width="30" height="30"> Tessox</a>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="#services">Services</a>
         <a href="#work">Work</a>
-        <a href="#case-studies">Case studies</a>
-        <a href="#demo">Security</a>
         <a href="#process">Process</a>
         <a href="#team">Team</a>
         <a href="#faq">FAQ</a>
-        <a href="#contact" class="btn btn-sm">Book a call</a>
+        <a href="#contact" class="btn btn-small">Get in touch</a>
       </nav>
-      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span>
       </button>
     </div>
   </header>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span> AI automation agency</p>
-          <h1>Automations that don&#39;t break.<br><span class="grad">AI that doesn&#39;t leak.</span></h1>
-          <p class="lede">
-            Tessox builds AI automations that take repetitive work off your team&#39;s plate, fixes the ones
-            that keep breaking, and stops company data leaking into AI tools — so your API keys, credentials
-            and customer data never end up somewhere they shouldn&#39;t.
-          </p>
-          <div class="hero-cta">
-            <a href="#contact" class="btn">Book a discovery call <span aria-hidden="true">→</span></a>
-            <a href="#work" class="btn btn-ghost">See our work</a>
-          </div>
-          <ul class="hero-tags">
-            <li>AI automation</li>
-            <li>Automation repair</li>
-            <li>AI data-leak prevention</li>
-          </ul>
-        </div>
+  <main id="main">
+    <span id="top"></span>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="console">
-            <div class="console-head">
-              <span class="lights"><i></i><i></i><i></i></span>
-              <span class="console-title">tessox — live</span>
-              <span class="console-live"><span class="dot"></span> running</span>
-            </div>
-            <div class="console-body" id="consoleBody"></div>
-          </div>
-          <div class="float-badge badge-1">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <div><strong>20+ hrs</strong> saved weekly</div>
-          </div>
-          <div class="float-badge badge-2">
-            <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-            <div><strong>0</strong> secrets leaked</div>
+    <!-- HERO: the headline, then the leak guard working live -->
+    <section class="hero">
+      <div class="wrap">
+        <h1>Automations that don’t break.<br> <span class="h1-green">AI that doesn’t leak.</span></h1>
+        <div class="hero-sub">
+          <p>Tessox is an AI automation agency. We build automations that take repetitive work off your team, fix the ones that keep breaking, and stop company data leaking into AI tools.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn">Send an enquiry</a>
+            <a href="#work" class="btn btn-quiet">See our work</a>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- PROMISES -->
-    <section class="promises">
-      <div class="wrap promises-inner">
-        <div class="promise">
-          <div class="promise-icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-          <div>
-            <h3>Your data stays yours</h3>
-            <p>Security is designed in from day one — not bolted on after launch.</p>
+      <div class="wrap">
+        <div class="demo" id="demo">
+          <div class="demo-pane">
+            <div class="pane-head">
+              <label for="demoInput">What someone pastes into an AI chat</label>
+              <button class="text-btn" id="demoReset" type="button">Reset example</button>
+            </div>
+            <textarea id="demoInput" spellcheck="false" rows="9">Hey, can you fix this script? It keeps failing.
+
+OPENAI_API_KEY=sk-proj-Xk29fLq8Zt0iWm4Rv1Nc7yBa0YdEey5Hg3Jk
+AWS_KEY=AKIAZ427QX4M92N8P45R
+DATABASE_URL=postgres://admin:hunter2@db.internal:5432/prod
+password: Summer2026!
+
+Send any questions to sarah.jones@acme-corp.com</textarea>
+          </div>
+          <div class="demo-pane demo-out">
+            <div class="pane-head">
+              <span>What the AI receives</span>
+              <span class="status" id="demoStatus" aria-live="polite"></span>
+            </div>
+            <pre id="demoOutput" class="demo-output"></pre>
           </div>
         </div>
-        <div class="promise">
-          <div class="promise-icon"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
-          <div>
-            <h3>Production, not prototypes</h3>
-            <p>We ship systems that run reliably, with monitoring and error handling.</p>
-          </div>
-        </div>
-        <div class="promise">
-          <div class="promise-icon"><svg viewBox="0 0 24 24"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg></div>
-          <div>
-            <h3>You own everything</h3>
-            <p>Full source code, documentation and credentials handed over to your team.</p>
-          </div>
-        </div>
+        <p class="demo-note">Try it: edit the text on the left. Scanning runs in your browser and nothing is sent anywhere.</p>
       </div>
     </section>
 
     <!-- SERVICES -->
-    <section id="services" class="section">
+    <section id="services" class="block">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="kicker">Services</p>
-          <h2>Build it. Fix it. <span class="accent">Keep it safe.</span></h2>
-        </div>
-        <div class="cards">
-          <article class="card spot">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg>
+        <h2>What we do</h2>
+        <div class="services">
+          <article class="service">
+            <h3>Build automations</h3>
+            <div class="service-body">
+              <p>We turn repetitive work into pipelines that run without babysitting: lead routing, reporting, research, data entry and support triage.</p>
+              <ul>
+                <li>AI agents and multi-step workflows</li>
+                <li>CRM, email and internal-tool automation</li>
+                <li>Monitoring, retries and handover docs</li>
+              </ul>
             </div>
-            <h3>AI Automation</h3>
-            <p>We turn repetitive work — lead routing, reporting, research, data entry, support triage — into reliable pipelines that run without babysitting.</p>
-            <ul class="ticks">
-              <li>AI agents &amp; multi-step workflows</li>
-              <li>CRM, email &amp; internal-tool automation</li>
-              <li>Monitoring, retries and clear handover docs</li>
-            </ul>
           </article>
-          <article class="card spot">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>
+          <article class="service">
+            <h3>Fix broken automations</h3>
+            <div class="service-body">
+              <p>Zaps that break every week, n8n flows that fail silently, workflows nobody understands anymore. We find out why they break, fix the cause, and make sure you hear about failures before your clients do.</p>
+              <ul>
+                <li>Audit of Zapier, Make and n8n workflows</li>
+                <li>Root-cause fixes, retries and error handling</li>
+                <li>Slack alerts and a daily health report</li>
+              </ul>
             </div>
-            <h3>Automation Repair</h3>
-            <p>Zaps that break every week, n8n flows that fail silently, workflows nobody understands anymore. We find out why they break, fix the root cause, and make sure you hear about failures before your clients do.</p>
-            <ul class="ticks">
-              <li>Audit of Zapier, Make &amp; n8n workflows</li>
-              <li>Root-cause fixes, retries &amp; error handling</li>
-              <li>Slack alerts and a daily health report</li>
-            </ul>
           </article>
-          <article class="card spot">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <article class="service">
+            <h3>Stop AI data leaks</h3>
+            <div class="service-body">
+              <p>People paste API keys, passwords and client data into AI tools every day. Tessox AI DLP, our browser extension, catches them on the device before they reach ChatGPT, Claude or Perplexity.</p>
+              <ul>
+                <li>On-device redaction of secrets and personal data</li>
+                <li>Company-wide rollout via Google Admin, Intune or GPO</li>
+                <li>Leak guards inside your own AI workflows</li>
+              </ul>
             </div>
-            <h3>AI Data-Leak Prevention</h3>
-            <p>Employees paste secrets into AI tools every day. Tessox AI DLP, our browser extension, catches API keys, passwords and client data on the device <em>before</em> they reach ChatGPT, Claude or Perplexity.</p>
-            <ul class="ticks">
-              <li>On-device secret &amp; PII redaction</li>
-              <li>Fleet-wide rollout via Google Admin, Intune or GPO</li>
-              <li>Leak guards inside your own AI workflows</li>
-            </ul>
           </article>
         </div>
-
-        <div class="extras">
-          <p class="extras-label">Also available</p>
-          <div class="extras-grid">
-            <article class="extra">
-              <div class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
-              </div>
-              <div>
-                <h3>Self-hosted n8n</h3>
-                <p>n8n set up and maintained on your own server or cloud account: Docker, SSL, backups, updates and monitoring. No per-task pricing, and your workflow data stays with you.</p>
-              </div>
-            </article>
-            <article class="extra">
-              <div class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-              </div>
-              <div>
-                <h3>Offline LLMs</h3>
-                <p>Private language models on your own machines, with retrieval over internal documents and air-gapped setups. Data never leaves your network, and there&#39;s no per-token bill.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="stats" aria-label="Results by the numbers">
-      <div class="wrap stats-inner">
-        <div class="stat">
-          <span class="stat-num" data-count="20" data-suffix="+">0</span>
-          <span class="stat-label">hours of weekly manual reading replaced by lead routing</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" data-count="90" data-suffix="%">0</span>
-          <span class="stat-label">less time spent on market research</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" data-count="5" data-suffix="×">0</span>
-          <span class="stat-label">more clients handled without hiring</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" data-count="15" data-suffix=" hrs">0</span>
-          <span class="stat-label">saved every week on reporting</span>
+        <div class="also">
+          <h3>We also set up</h3>
+          <dl>
+            <div><dt>Self-hosted n8n</dt><dd>On your own server or cloud account, with SSL, backups, updates and monitoring. No per-task pricing, and your workflow data stays with you.</dd></div>
+            <div><dt>Offline LLMs</dt><dd>Private language models on your own machines, including search over internal documents and air-gapped setups. Your data stays on infrastructure you control.</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
     <!-- WORK -->
-    <section id="work" class="section">
+    <section id="work" class="block">
       <div class="wrap">
-        <div class="sec-head sec-head-split">
-          <div>
-            <p class="kicker">Work</p>
-            <h2>What we&#39;ve <span class="accent">built</span></h2>
-          </div>
-          <p class="section-lede">Automations that take manual work off a team, and the security and private-AI tools we build to keep company data where it belongs.</p>
+        <div class="block-head">
+          <h2>Work</h2>
+          <p>Automations we’ve built for clients, and the security and private-AI tools we build and run ourselves. Open a row for the details.</p>
         </div>
-        <div class="projects">
-          <article class="project spot">
-            <div class="project-top">
-              <span class="project-idx">01</span>
-              <span class="project-stack">Product · Browser extension</span>
-            </div>
-            <h3>Tessox AI DLP: On-Device Leak Prevention</h3>
-            <dl class="project-meta">
-              <div><dt>Problem</dt><dd>Employees paste API keys, customer data and client names into ChatGPT, Claude and Perplexity — and most DLP tools fix that by routing every prompt through yet another vendor&#39;s cloud.</dd></div>
-              <div><dt>Solution</dt><dd>A browser extension that scans each outbound prompt and file upload on the device. Secrets are hard-redacted; client and project names become pseudonyms that are restored in the AI&#39;s reply, so the conversation stays usable.</dd></div>
-              <div class="result"><dt>Highlights</dt><dd>Zero network calls and no backend to breach, fail-closed if a scan can&#39;t run, and deployable across a fleet through Google Admin, Intune or GPO.</dd></div>
-            </dl>
-            <div class="project-tags"><span>Data-Leak Prevention</span><span>On-device</span><span>Enterprise Deployment</span></div>
-          </article>
-
-          <article class="project spot">
-            <div class="project-top">
-              <span class="project-idx">02</span>
-              <span class="project-stack">Python · Signed webhooks</span>
-            </div>
-            <h3>LeadFlow: Secure Lead Automation</h3>
-            <dl class="project-meta">
-              <div><dt>Problem</dt><dd>Small service businesses want instant lead follow-up, but most automation tools message customers on their own, with little control over consent or who can see which data.</dd></div>
-              <div><dt>Solution</dt><dd>Captures leads through HMAC-signed webhooks, scores them with explainable rules, and drafts follow-ups that a person approves before anything is sent.</dd></div>
-              <div class="result"><dt>Highlights</dt><dd>Replay and duplicate-request protection, tenant-isolated data backed by automated tests, consent and opt-out enforcement, a global kill switch and a full audit trail.</dd></div>
-            </dl>
-            <div class="project-tags"><span>Lead Automation</span><span>Human-in-the-loop</span><span>Audit Trail</span></div>
-          </article>
-
-          <article class="project spot">
-            <div class="project-top">
-              <span class="project-idx">03</span>
-              <span class="project-stack">n8n + Slack · Open source</span>
-            </div>
-            <h3>Workflow Sentinel: n8n Monitoring</h3>
-            <dl class="project-meta">
-              <div><dt>Problem</dt><dd>Self-hosted n8n workflows fail silently — nobody notices until a client asks why their report never arrived.</dd></div>
-              <div><dt>Solution</dt><dd>Three importable workflows: an instant Slack alert naming the failed node and error, a 5-minute watchdog that catches what error triggers miss and alerts exactly once, and a daily success-rate digest.</dd></div>
-              <div class="result"><dt>Result</dt><dd>Extracted from a production setup running 10+ workflows on self-hosted AWS: 12 months with zero unplanned downtime and about 60% fewer incidents.</dd></div>
-            </dl>
-            <div class="project-tags"><span>System Monitoring</span><span>Slack Alerts</span><span>Open Source</span></div>
-          </article>
-
-          <article class="project spot">
-            <div class="project-top">
-              <span class="project-idx">04</span>
-              <span class="project-stack">Python · AST-aware RAG</span>
-            </div>
-            <h3>Codebase RAG: Chat With Your Repo</h3>
-            <dl class="project-meta">
-              <div><dt>Problem</dt><dd>Engineers lose hours tracing how a feature works or where an error comes from, and generic RAG chops source code into meaningless fragments.</dd></div>
-              <div><dt>Solution</dt><dd>Splits a repository into whole functions and classes with tree-sitter, embeds them locally into a FAISS index, and answers questions with file-and-line citations — plus bug localization and PR blast-radius summaries.</dd></div>
-              <div class="result"><dt>Highlights</dt><dd>Embeddings run on your own machine and the LLM sits behind a single swappable client, so it can be pointed at a private model.</dd></div>
-            </dl>
-            <div class="project-tags"><span>RAG</span><span>Developer Tools</span><span>Local Embeddings</span></div>
-          </article>
-
-<article class="project spot">
-            <div class="project-top">
-              <span class="project-idx">05</span>
-              <span class="project-stack">n8n + Webhooks</span>
-            </div>
-            <h3>Reddit Social Listening & Lead Routing</h3>
-            <dl class="project-meta">
-              <div><dt>Problem</dt><dd>Sales teams were manually reading thousands of forum threads to find customer pain points and highly qualified leads.</dd></div>
-              <div><dt>Solution</dt><dd>A background pipeline that scans community forums, extracts relevant brand mentions, analyzes user intent, and delivers ready-to-contact leads to the CRM.</dd></div>
-              <div class="result"><dt>Result</dt><dd>Replaced 20+ hours of weekly manual reading with an instant, exportable lead list.</dd></div>
-            </dl>
-            <div class="project-tags"><span>Lead Generation</span><span>CRM Routing</span><span>Sentiment Analysis</span></div>
-          </article>
-
-<article class="project spot">
-            <div class="project-top">
-              <span class="project-idx">06</span>
-              <span class="project-stack">Data Pipeline + PostgreSQL</span>
-            </div>
-            <h3>Cross-Platform Reporting Automation</h3>
-            <dl class="project-meta">
-              <div><dt>Problem</dt><dd>Analysts were wasting hours every week stitching together reports by hand, downloading CSVs from Shopify, GA4, and custom CRMs.</dd></div>
-              <div><dt>Solution</dt><dd>A centralized, automated data pipeline that pulls all sources into a single, real-time database without human intervention.</dd></div>
-              <div class="result"><dt>Result</dt><dd>Eliminated manual data entry, saving 15 hours a week and enabling the agency to handle 5x more clients without hiring.</dd></div>
-            </dl>
-            <div class="project-tags"><span>Data Centralization</span><span>ETL Pipeline</span><span>Analytics</span></div>
-          </article>
-
-<article class="project spot">
-            <div class="project-top">
-              <span class="project-idx">07</span>
-              <span class="project-stack">Automation + AI</span>
-            </div>
-            <h3>Automated Market Research Agent</h3>
-            <dl class="project-meta">
-              <div><dt>Problem</dt><dd>Marketing teams were spending days manually scraping web data, forums, and news sites to compile competitor reports.</dd></div>
-              <div><dt>Solution</dt><dd>A multi-source automated workflow that pulls data from across the web and synthesizes it into a formatted executive report.</dd></div>
-              <div class="result"><dt>Result</dt><dd>Turned a 3-day manual research task into a 30-second automated process, saving agencies thousands in labor costs.</dd></div>
-            </dl>
-            <div class="project-tags"><span>Web Scraping</span><span>AI Synthesis</span><span>Reporting</span></div>
-          </article>
-
-<article class="project spot">
-            <div class="project-top">
-              <span class="project-idx">08</span>
-              <span class="project-stack">Python + Internal Wiki</span>
-            </div>
-            <h3>Enterprise Knowledge Retrieval</h3>
-            <dl class="project-meta">
-              <div><dt>Problem</dt><dd>New hires and existing teams were spending hours searching through massive internal documentation hubs for specific operational answers.</dd></div>
-              <div><dt>Solution</dt><dd>An intelligent search agent that instantly scans company data to find and summarize exact answers.</dd></div>
-              <div class="result"><dt>Result</dt><dd>Saved an average of 4 hours per employee per week in information hunting and accelerated onboarding.</dd></div>
-            </dl>
-            <div class="project-tags"><span>Internal Tools</span><span>Knowledge Management</span></div>
-          </article>
+        <div class="work">
+          <div class="work-cols" aria-hidden="true"><span>Kind</span><span>Project</span><span>Outcome</span></div>
+          <ul class="work-list" role="list">
+            <li>
+              <details class="work-row">
+                <summary><span class="w-kind">Our product</span><span class="w-name">Tessox AI DLP</span><span class="w-out">Secrets stopped on the device, with zero network calls</span></summary>
+                <div class="w-detail">
+                  <dl>
+                    <div><dt>Problem</dt><dd>Employees paste API keys, customer data and client names into ChatGPT, Claude and Perplexity, and most DLP tools fix that by routing every prompt through yet another vendor’s cloud.</dd></div>
+                    <div><dt>What we built</dt><dd>A browser extension that scans each outbound prompt and file upload on the device. Secrets are hard-redacted; client and project names become pseudonyms that are restored in the AI’s reply, so the conversation stays usable.</dd></div>
+                    <div><dt>Highlights</dt><dd>No backend to breach, fail-closed if a scan can’t run, and deployable across a company through Google Admin, Intune or GPO.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="work-row">
+                <summary><span class="w-kind">Our product</span><span class="w-name">LeadFlow</span><span class="w-out">Lead follow-up where a person approves every message</span></summary>
+                <div class="w-detail">
+                  <dl>
+                    <div><dt>Problem</dt><dd>Small service businesses want instant lead follow-up, but most automation tools message customers on their own, with little control over consent or who can see which data.</dd></div>
+                    <div><dt>What we built</dt><dd>Captures leads through signed webhooks, scores them with explainable rules, and drafts follow-ups that a person approves before anything is sent.</dd></div>
+                    <div><dt>Highlights</dt><dd>Replay and duplicate-request protection, tenant-isolated data backed by automated tests, consent and opt-out enforcement, a global kill switch and a full audit trail.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="work-row">
+                <summary><span class="w-kind">Open source</span><span class="w-name">Workflow Sentinel</span><span class="w-out">About 60% fewer incidents over 12 months</span></summary>
+                <div class="w-detail">
+                  <dl>
+                    <div><dt>Problem</dt><dd>Self-hosted n8n workflows fail silently. Nobody notices until a client asks why their report never arrived.</dd></div>
+                    <div><dt>What we built</dt><dd>Three importable n8n workflows: an instant Slack alert naming the failed step and error, a 5-minute watchdog that catches what error triggers miss and alerts exactly once, and a daily success-rate digest.</dd></div>
+                    <div><dt>Result</dt><dd>Taken from a production setup running 10+ workflows on self-hosted AWS: 12 months with zero unplanned downtime and about 60% fewer incidents.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="work-row">
+                <summary><span class="w-kind">Open source</span><span class="w-name">Codebase RAG</span><span class="w-out">Answers about a codebase that cite exact files and lines</span></summary>
+                <div class="w-detail">
+                  <dl>
+                    <div><dt>Problem</dt><dd>Engineers lose hours tracing how a feature works or where an error comes from, and generic RAG chops source code into meaningless fragments.</dd></div>
+                    <div><dt>What we built</dt><dd>Splits a repository into whole functions and classes, embeds them locally into a search index, and answers questions with file-and-line citations, plus bug localisation and pull-request impact summaries.</dd></div>
+                    <div><dt>Highlights</dt><dd>Embeddings run on your own machine and the language model is swappable, so it can be pointed at a private model.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="work-row">
+                <summary><span class="w-kind">Client work</span><span class="w-name">Reddit lead routing</span><span class="w-out">Replaced 20+ hours of manual reading a week</span></summary>
+                <div class="w-detail">
+                  <dl>
+                    <div><dt>Problem</dt><dd>Sales teams were reading thousands of forum threads by hand to find pain points and qualified leads.</dd></div>
+                    <div><dt>What we built</dt><dd>An n8n pipeline that scans community forums, extracts brand mentions, scores intent, and delivers ready-to-contact leads to the CRM.</dd></div>
+                    <div><dt>Result</dt><dd>Replaced 20+ hours of weekly manual reading with an exportable lead list.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="work-row">
+                <summary><span class="w-kind">Client work</span><span class="w-name">Cross-platform reporting</span><span class="w-out">15 hours a week saved, 5x the clients without hiring</span></summary>
+                <div class="w-detail">
+                  <dl>
+                    <div><dt>Problem</dt><dd>Analysts spent hours every week stitching reports together from Shopify, GA4 and CRM exports.</dd></div>
+                    <div><dt>What we built</dt><dd>A pipeline that pulls every source into one PostgreSQL database without anyone touching a CSV.</dd></div>
+                    <div><dt>Result</dt><dd>Saved 15 hours a week and let the agency handle five times as many clients without hiring.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="work-row">
+                <summary><span class="w-kind">Client work</span><span class="w-name">Market research agent</span><span class="w-out">A three-day task now takes 30 seconds</span></summary>
+                <div class="w-detail">
+                  <dl>
+                    <div><dt>Problem</dt><dd>Marketing teams spent days collecting web, forum and news data for competitor reports.</dd></div>
+                    <div><dt>What we built</dt><dd>A multi-source workflow that gathers data from across the web and writes it up as an executive report.</dd></div>
+                    <div><dt>Result</dt><dd>A three-day research task became a 30-second automated run.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="work-row">
+                <summary><span class="w-kind">Client work</span><span class="w-name">Internal knowledge search</span><span class="w-out">About 4 hours saved per employee each week</span></summary>
+                <div class="w-detail">
+                  <dl>
+                    <div><dt>Problem</dt><dd>New hires and existing teams spent hours searching large internal documentation for specific answers.</dd></div>
+                    <div><dt>What we built</dt><dd>A search agent over company documentation that finds and summarises the exact answer.</dd></div>
+                    <div><dt>Result</dt><dd>Saved about 4 hours per employee per week and sped up onboarding.</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- CASE STUDIES -->
-    <section id="case-studies" class="section section-alt">
+    <section id="case-studies" class="block">
       <div class="wrap">
-        <div class="sec-head sec-head-split">
-          <div>
-            <p class="kicker">Case studies</p>
-            <h2>Two workflows, <span class="accent">end to end</span></h2>
-          </div>
-          <p class="section-lede">A look at the operational bottlenecks businesses face, what we build to solve them, and the resulting impact on their bottom line.</p>
-        </div>
+        <h2>Two projects in detail</h2>
         <div class="cases">
           <article class="case">
-            <div class="case-head">
-              <div>
-                <p class="case-label">Case study · SEO agency</p>
-                <h3>Automated Technical SEO Auditor</h3>
-                <p>Eliminating manual website audits for SEO agencies</p>
-              </div>
-              <div class="case-metric">
-                <span class="metric-from">3 days</span>
-                <span class="metric-arrow" aria-hidden="true">→</span>
-                <span class="metric-to">&lt;2 min</span>
-                <span class="metric-label">per website audit</span>
-              </div>
-            </div>
-            <div class="case-steps">
-              <div class="case-step">
-                <h4><span>01</span> The bottleneck</h4>
-                <p>An SEO agency was paying analysts to manually click through hundreds of client web pages to verify H1 tag presence, category optimization, and Product/FAQ schema markup. It was burning valuable billable hours on repetitive data verification.</p>
-              </div>
-              <div class="case-step">
-                <h4><span>02</span> What we built</h4>
-                <p>A bulk auditing pipeline built in Python. The agency drops a list of URLs into the system, and the scraper automatically crawls the pages, parses the HTML and JSON-LD, and generates a clean report highlighting exactly which pages are missing critical schemas or tags.</p>
-              </div>
-              <div class="case-step case-roi">
-                <h4><span>03</span> The ROI</h4>
-                <p>Website audits that previously took three days are now completed in under two minutes. By driving the time-cost of an audit to near-zero, the agency now uses these automated reports as instant, free lead magnets to close new clients.</p>
-              </div>
-            </div>
+            <p class="case-for">For an SEO agency</p>
+            <h3>Automated technical SEO auditor</h3>
+            <p class="case-metric">3 days <span class="to">to</span> under 2&nbsp;minutes <span class="per">per website audit</span></p>
+            <h4>The bottleneck</h4>
+            <p>Analysts were clicking through hundreds of client pages by hand to check H1 tags, category optimisation and Product/FAQ schema, burning billable hours on repetitive checks.</p>
+            <h4>What we built</h4>
+            <p>A Python pipeline: the agency drops in a list of URLs, it crawls the pages, parses the HTML and JSON-LD, and produces a report of exactly which pages are missing tags or schema.</p>
+            <h4>The result</h4>
+            <p>Audits that took three days now finish in under two minutes. The agency now sends these reports out free, as lead magnets that win new clients.</p>
           </article>
-
           <article class="case">
-            <div class="case-head">
-              <div>
-                <p class="case-label">Case study · Content marketing</p>
-                <h3>YouTube Audience Intelligence</h3>
-                <p>Automating content strategy and market research</p>
-              </div>
-              <div class="case-metric">
-                <span class="metric-to">−90%</span>
-                <span class="metric-label">market research time</span>
-              </div>
-            </div>
-            <div class="case-steps">
-              <div class="case-step">
-                <h4><span>01</span> The bottleneck</h4>
-                <p>A content marketing team struggled to find data-backed video topics. Their research process involved manually watching competitor videos, guessing keywords, and endlessly scrolling through YouTube comments to find what viewers were actually asking.</p>
-              </div>
-              <div class="case-step">
-                <h4><span>02</span> What we built</h4>
-                <p>A custom data extraction and filtering engine. The team inputs keywords or channel URLs, and the system instantly extracts video metadata (filtered by length, language, and views) and scrapes the comments. An AI layer then identifies and groups actual viewer questions by topic.</p>
-              </div>
-              <div class="case-step case-roi">
-                <h4><span>03</span> The ROI</h4>
-                <p>Market research time was reduced by 90%. Instead of guessing what to create, the agency now pitches lucrative content retainers based on the exact, unanswered questions their clients' target audiences are already asking on YouTube.</p>
-              </div>
-            </div>
+            <p class="case-for">For a content marketing team</p>
+            <h3>YouTube audience intelligence</h3>
+            <p class="case-metric">90% <span class="to">less</span> research time <span class="per">per content plan</span></p>
+            <h4>The bottleneck</h4>
+            <p>The team found video topics by watching competitor videos, guessing keywords and scrolling through comments to see what viewers were actually asking.</p>
+            <h4>What we built</h4>
+            <p>An extraction engine: enter keywords or channel URLs and it pulls video metadata filtered by length, language and views, then collects comments. An AI layer groups the real viewer questions by topic.</p>
+            <h4>The result</h4>
+            <p>Research time dropped by 90%. The team now pitches content retainers built on the exact questions their clients’ audiences are asking.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- LIVE DEMO -->
-    <section id="demo" class="section">
+    <!-- PROCESS: a real sequence, so it is numbered -->
+    <section id="process" class="block">
       <div class="wrap">
-        <div class="sec-head sec-head-split">
-          <div>
-            <p class="kicker">Our edge</p>
-            <h2>Security built into <span class="accent">every automation</span></h2>
-          </div>
-          <p class="section-lede">AI automations touch your most sensitive data. Our leak guard catches API keys, passwords and customer details before they reach any AI model. Try it — paste a prompt below. Everything runs locally in your browser.</p>
-        </div>
-
-        <div class="demo">
-          <div class="demo-pane">
-            <div class="pane-head">
-              <span class="pane-title"><span class="lights"><i></i><i></i><i></i></span> Employee prompt</span>
-              <button class="link-btn" id="demoReset" type="button">↺ Reset example</button>
-            </div>
-            <textarea id="demoInput" spellcheck="false" aria-label="Prompt to scan"></textarea>
-          </div>
-          <div class="demo-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
-          </div>
-          <div class="demo-pane demo-pane-out">
-            <div class="pane-head">
-              <span class="pane-title">What the AI actually receives</span>
-              <span class="status" id="demoStatus"></span>
-            </div>
-            <pre id="demoOutput" class="demo-output" aria-live="polite"></pre>
-          </div>
-        </div>
-        <ul class="findings" id="demoFindings" aria-live="polite"></ul>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section id="process" class="section section-alt">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="kicker">Process</p>
-          <h2>How an engagement <span class="accent">works</span></h2>
-        </div>
+        <h2>How a project runs</h2>
         <ol class="steps">
           <li>
-            <span class="step-node">01</span>
             <h3>Discovery call</h3>
-            <p>We map your workflow, the data involved and where AI can genuinely help — or where it shouldn't.</p>
+            <p>We map your workflow, the data involved, and where AI genuinely helps, or where it shouldn’t.</p>
           </li>
           <li>
-            <span class="step-node">02</span>
             <h3>Proposal</h3>
             <p>A clear scope, timeline and fixed price. Security and privacy requirements are agreed up front.</p>
           </li>
           <li>
-            <span class="step-node">03</span>
-            <h3>Build & test</h3>
+            <h3>Build and test</h3>
             <p>Weekly check-ins and working demos, tested against your real data and edge cases.</p>
           </li>
           <li>
-            <span class="step-node">04</span>
-            <h3>Handover & support</h3>
-            <p>Documentation, training for your team, and ongoing support while it runs in production.</p>
+            <h3>Handover and support</h3>
+            <p>Full source code, documentation and credentials go to your team, with training and ongoing support in production.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- STACK -->
-    <section class="section">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="kicker">Stack</p>
-          <h2>The stack we <span class="accent">ship on</span></h2>
-        </div>
-        <div class="stack">
-          <div class="stack-group">
-            <h3>Automation</h3>
-            <ul><li>n8n</li><li>Zapier</li><li>Make</li><li>Temporal</li><li>Webhooks</li><li>Cron</li></ul>
-          </div>
-          <div class="stack-group">
-            <h3>Languages & data</h3>
-            <ul><li>Python</li><li>Node.js</li><li>TypeScript</li><li>Bash</li><li>SQL / Postgres</li><li>Redis</li><li>Docker</li></ul>
-          </div>
-          <div class="stack-group">
-            <h3>LLM providers</h3>
-            <ul><li>OpenAI</li><li>Anthropic</li><li>OpenRouter</li><li>Gemini</li><li>LangChain</li><li>FAISS</li></ul>
-          </div>
-          <div class="stack-group">
-            <h3>Offline LLMs</h3>
-            <ul><li>Ollama</li><li>llama.cpp</li><li>Qwen</li></ul>
-          </div>
-          <div class="stack-group">
-            <h3>Cloud & infra</h3>
-            <ul><li>AWS</li><li>Lambda</li><li>S3</li><li>GCP</li><li>Linux</li><li>Nginx</li><li>Git</li></ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- TEAM -->
-    <section id="team" class="section section-alt">
+    <section id="team" class="block">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="kicker">Team</p>
-          <h2>The people behind <span class="accent">Tessox</span></h2>
-        </div>
+        <h2>Who you’ll work with</h2>
         <div class="team">
-          <article class="member spot">
-            <img class="member-photo" src="zaryab.jpg" alt="Zaryab Khan" width="150" height="188" loading="lazy">
-            <div>
-              <h3>Zaryab Khan</h3>
-              <p class="role">Co-Founder · Lead AI Automation Engineer</p>
-              <p>Builds the agency's automation pipelines, offline LLM deployments and AI security tooling. Focused on helping companies get the benefits of AI without handing their data to third parties.</p>
-              <div class="member-links">
-                <a href="https://www.linkedin.com/in/zaryab-khan-/" target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a href="https://github.com/ZaryabDaha11" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
+          <article class="person">
+            <img src="zaryab.jpg" alt="Zaryab Khan" width="480" height="600" loading="lazy">
+            <h3>Zaryab Khan</h3>
+            <p class="role">Co-Founder &amp; Lead AI Automation Engineer</p>
+            <p>Builds the automation pipelines, offline LLM deployments and AI security tooling, including Tessox AI DLP. Focused on helping companies use AI without handing their data to third parties.</p>
+            <p class="links"><a href="https://www.linkedin.com/in/zaryab-khan-/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/ZaryabDaha11" target="_blank" rel="noopener">GitHub</a></p>
           </article>
-          <article class="member spot">
-            <img class="member-photo" src="mehmood.jpg" alt="Mehmood Bhutta" width="150" height="188" loading="lazy">
-            <div>
-              <h3>Mehmood Bhutta</h3>
-              <p class="role">Co-Founder · Lead AI Automation Engineer</p>
-              <p>Designs and ships the agency&#39;s AI automation workflows and leads client partnerships. Works directly with businesses to find the manual processes worth automating, then builds the systems that run them reliably.</p>
-              <div class="member-links">
-                <a href="https://www.linkedin.com/in/mehmood-jb/" target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a href="https://github.com/MehmoodBhutta" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
+          <article class="person">
+            <img src="mehmood.jpg" alt="Mehmood Bhutta" width="480" height="600" loading="lazy">
+            <h3>Mehmood Bhutta</h3>
+            <p class="role">Co-Founder &amp; Lead AI Automation Engineer</p>
+            <p>Designs and ships the automation workflows and leads client partnerships. Works directly with businesses to find the manual processes worth automating, then builds systems that run them reliably.</p>
+            <p class="links"><a href="https://www.linkedin.com/in/mehmood-jb/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/MehmoodBhutta" target="_blank" rel="noopener">GitHub</a></p>
           </article>
-          <article class="origin spot">
-            <p class="origin-label">Why “Tessox”</p>
-            <div class="origin-eq">
-              <div class="origin-part">
-                <svg class="origin-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M3 3l5 5M21 3l-5 5M3 21l5-5M21 21l-5-5"/></svg>
-                <div>
-                  <h3>Tesseract</h3>
-                  <p>The four-dimensional cube. Infinite energy, perfectly contained.</p>
-                </div>
-              </div>
-              <span class="origin-plus" aria-hidden="true">+</span>
-              <div class="origin-part">
-                <svg class="origin-icon origin-icon-onyx" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 6-3 12H7L4 8z"/><path d="M4 8h16M12 2L9 8l3 12 3-12z"/></svg>
-                <div>
-                  <h3>Onyx</h3>
-                  <p>Matte black and impenetrable.</p>
-                </div>
-              </div>
-            </div>
-            <p class="origin-line">It's how we build: <span class="accent">automations that never stop</span>, and systems that never leak.</p>
-          </article>
+          <aside class="name">
+            <h3>About the name</h3>
+            <p>Tessox joins <strong>tesseract</strong>, the four-dimensional cube that holds endless energy inside a closed shape, with <strong>onyx</strong>, a black stone nothing passes through. Automations that keep running, and systems that don’t leak.</p>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- FAQ: direct answers that search engines and AI assistants can quote -->
-    <section id="faq" class="section">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="kicker">FAQ</p>
-          <h2>Questions, <span class="accent">answered</span></h2>
-        </div>
+    <!-- FAQ -->
+    <section id="faq" class="block">
+      <div class="wrap faq-wrap">
+        <h2>Questions</h2>
         <div class="faq">
           <details class="faq-item" open>
             <summary>What is Tessox?</summary>
@@ -788,11 +682,11 @@
           </details>
           <details class="faq-item">
             <summary>Can we use AI without sending our data to the cloud?</summary>
-            <p>Yes. We deploy offline LLMs on your own servers or machines, including retrieval over internal documents and air-gapped setups, so confidential data never leaves your network and there is no per-token bill.</p>
+            <p>Yes. We deploy offline LLMs on your own servers or machines, including retrieval over internal documents and air-gapped setups, so confidential data stays on infrastructure you control and there is no per-token bill.</p>
           </details>
           <details class="faq-item">
             <summary>How do you keep company data safe in AI workflows?</summary>
-            <p>Every system is secure by default. Our leak guard detects and redacts API keys, passwords, connection strings and personal data before a prompt reaches any external model, and we add audit logging and usage policies where needed.</p>
+            <p>We design every system with security defaults. Our leak guard detects and redacts API keys, passwords, connection strings and personal data before a prompt reaches any external model, and we add audit logging and usage policies where needed.</p>
           </details>
           <details class="faq-item">
             <summary>How does a project with Tessox work?</summary>
@@ -804,84 +698,59 @@
           </details>
           <details class="faq-item">
             <summary>How do I start a project?</summary>
-            <p>Book a discovery call or send an enquiry through the contact form at tessox.com. We reply within one business day.</p>
+            <p>Send an enquiry through the contact form at tessox.com, or email hello@tessox.com. We reply within one business day and set up a discovery call from there.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section contact">
-      <div class="wrap">
-        <div class="contact-panel">
-          <div class="contact-copy">
-            <p class="kicker">Contact</p>
-            <h2>Got a workflow to automate, fix — or <span class="accent">protect?</span></h2>
-            <p class="section-lede">Tell us a bit about your business and we'll reply within one business day with ideas on what's possible.</p>
-            <ul class="contact-links">
-              <li>
-                <a href="mailto:hello@tessox.com">
-                  <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-                  hello@tessox.com
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/company/tessox" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/tessox" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-                  GitHub
-                </a>
-              </li>
-            </ul>
-          </div>
-          <form class="contact-form" id="contactForm">
-            <div class="form-row">
-              <label>Name<input name="name" required autocomplete="name" placeholder="Jane Doe"></label>
-              <label>Work email<input name="email" type="email" required autocomplete="email" placeholder="jane@company.com"></label>
-            </div>
-            <label>Company<input name="company" autocomplete="organization" placeholder="Company name"></label>
-            <label>What do you need help with?
-              <select name="topic">
-                <option>AI automation</option>
-                <option>Fix a broken automation</option>
-                <option>AI data-leak prevention</option>
-                <option>Self-hosted n8n</option>
-                <option>Offline / private LLM</option>
-                <option>Something else</option>
-              </select>
-            </label>
-            <label>Message<textarea name="message" rows="4" required placeholder="What would you like to automate, fix or protect?"></textarea></label>
-            <!-- Spam trap: hidden from people, bots fill it in -->
-            <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-            <!-- Cloudflare Turnstile (bot check) renders here; invisible unless a challenge is needed -->
-            <div class="turnstile" id="turnstile"></div>
-            <button class="btn btn-block" type="submit" id="contactSubmit">Send enquiry <span aria-hidden="true">→</span></button>
-            <p class="form-note" id="formStatus" role="status" aria-live="polite">We reply within one business day.</p>
-          </form>
+    <!-- CONTACT: the onyx block -->
+    <section id="contact" class="contact">
+      <div class="wrap contact-inner">
+        <div class="contact-copy">
+          <h2>Tell us what to build, fix or protect.</h2>
+          <p>Describe the workflow or the problem. We reply within one business day with what’s possible and what it would take.</p>
+          <p class="contact-direct">Or email <a href="mailto:hello@tessox.com">hello@tessox.com</a></p>
         </div>
+        <form class="contact-form" id="contactForm" method="post">
+          <noscript><p class="form-note">This form needs JavaScript. Email us at <a href="mailto:hello@tessox.com">hello@tessox.com</a> instead.</p></noscript>
+          <div class="form-row">
+            <label>Name<input name="name" required autocomplete="name"></label>
+            <label>Work email<input name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <label><span>Company <span class="optional">(optional)</span></span><input name="company" autocomplete="organization"></label>
+          <label>What do you need help with?
+            <select name="topic">
+              <option>AI automation</option>
+              <option>Fix a broken automation</option>
+              <option>AI data-leak prevention</option>
+              <option>Self-hosted n8n</option>
+              <option>Offline / private LLM</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <!-- Spam trap: hidden from people, bots fill it in -->
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <!-- Cloudflare Turnstile (bot check) renders here; invisible unless a challenge is needed -->
+          <div class="turnstile" id="turnstile"></div>
+          <button class="btn btn-signal" type="submit" id="contactSubmit">Send enquiry</button>
+          <p class="form-note" id="formStatus" role="status" aria-live="polite">We reply within one business day.</p>
+          <p class="form-privacy">We use your details only to reply. Read our <a href="privacy.html">privacy policy</a>.</p>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-wordmark" aria-hidden="true">Tessox</div>
-      <div class="footer-inner">
-        <span>© <span id="year">2026</span> Tessox Labs. Founded by Zaryab Khan &amp; Mehmood Bhutta.</span>
-        <nav class="footer-links">
-          <a href="#services">Services</a>
-          <a href="#work">Work</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
-          <a href="https://www.linkedin.com/company/tessox" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/tessox" target="_blank" rel="noopener">GitHub</a>
-        </nav>
-      </div>
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <p>© <span id="year">2026</span> Tessox Labs. Founded by Zaryab Khan and Mehmood Bhutta.</p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="https://www.linkedin.com/company/tessox" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/tessox" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:hello@tessox.com">hello@tessox.com</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
     </div>
   </footer>
 
