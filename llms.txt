@@ -11,13 +11,14 @@ Contact: hello@tessox.com, or the enquiry form on the homepage (reply within one
 
 - [Homepage](https://tessox.com/): Services, work, process, team, FAQ and contact form, all on one page.
 - [Live leak-guard demo](https://tessox.com/#demo): Paste text and see which secrets would be redacted; runs in the browser, nothing is sent.
+- [Automation repair](https://tessox.com/automation-repair/): Fix broken n8n, Zapier and Make automations: free review within one business day, a fixed quote, then a root-cause fix with alerts.
 - [Contact](https://tessox.com/#contact): Enquiry form and email address.
 - [Privacy policy](https://tessox.com/privacy.html): What the contact form collects, who processes it, and how to have it deleted.
 
 ## Core services
 
 - [AI automation](https://tessox.com/#services): Agentic, multi-step workflows and integrations; CRM, email and internal-tool automation; monitoring, retries and clear handover documentation.
-- [Fixing broken automations](https://tessox.com/#services): Audits of existing Zapier, Make and n8n workflows that keep failing; root-cause fixes, error handling and retries; monitoring with Slack alerts and a daily health report.
+- [Fixing broken automations](https://tessox.com/automation-repair/): Audits of existing Zapier, Make and n8n workflows that keep failing; root-cause fixes, error handling and retries; monitoring with Slack alerts and a daily health report.
 - [AI data-leak prevention](https://tessox.com/#services): Tessox AI DLP, a browser extension that detects and redacts API keys, passwords and personal data on the device before a prompt reaches ChatGPT, Claude or Perplexity, deployable fleet-wide via Google Admin, Intune or GPO; plus leak guards inside clients' own AI workflows.
 
 ## Also available

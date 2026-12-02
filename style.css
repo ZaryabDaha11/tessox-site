@@ -169,6 +169,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .service h3 { font-size: 1.75rem; font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -.01em; }
 .service-body p { max-width: 38rem; }
 .service-body ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 6px; font-size: .9375rem; }
+.service-body ul:first-child { margin-top: 4px; }
 .service-body li { padding-left: 22px; position: relative; }
 .service-body li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--green); }
 .also { margin-top: 36px; padding: 28px 32px; background: var(--panel); border: 1px solid var(--rule); }
@@ -176,6 +177,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .also dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 0; }
 .also dt { font-weight: 700; margin-bottom: 4px; }
 .also dd { margin: 0; color: var(--graphite); font-size: .9375rem; }
+
+.service-more { margin: 16px 0 0; font-weight: 600; }
+.service-more a { color: var(--green); text-underline-offset: 3px; display: inline-block; padding: 2px 0; }
+.cta-actions { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
 
 /* Work: an expandable index */
 .work-list { list-style: none; margin: 0; padding: 0; }
