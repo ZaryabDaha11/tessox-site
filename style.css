@@ -163,7 +163,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .console-title { font-family: var(--mono); font-size: .75rem; color: var(--muted); flex: 1; }
 .console-live { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .7rem; color: var(--accent); }
 .console-live .dot { width: 6px; height: 6px; }
-.console-body { font: .8rem/1.9 var(--mono); padding: 18px 20px 22px; min-height: 330px; color: var(--muted); }
+.console-body { font: .8rem/1.9 var(--mono); padding: 18px 20px 40px; min-height: 370px; color: var(--muted); }
 .console-body .ln { display: block; white-space: pre-wrap; word-break: break-word; }
 .console-body .t { color: #5c5c66; }
 .console-body .in { color: var(--text); }
@@ -241,6 +241,14 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   margin-bottom: 24px;
 }
 .card-icon svg { width: 24px; height: 24px; }
+/* Secondary services: a quieter row under the three core cards */
+.extras { margin-top: 44px; }
+.extras-label { font-family: var(--mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 14px; }
+.extras-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.extra { display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: rgba(255, 255, 255, .015); }
+.extra .card-icon { flex: none; margin: 0; }
+.extra h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.extra p { color: var(--muted); font-size: .9rem; margin: 0; }
 .ticks { list-style: none; padding: 0; margin: 22px 0 0; font-size: .9rem; }
 .ticks li { padding: 9px 0 9px 26px; position: relative; border-top: 1px solid var(--border); }
 .ticks li::before { content: ""; position: absolute; left: 2px; top: 50%; width: 12px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: translateY(-70%) rotate(-45deg); }
@@ -483,7 +491,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 @media (max-width: 900px) {
   .team { grid-template-columns: 1fr; }
-  .cards, .projects { grid-template-columns: 1fr; }
+  .cards, .projects, .extras-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
   .steps::before { display: none; }
   .stats-inner { grid-template-columns: 1fr 1fr; }
@@ -523,7 +531,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   .project-meta div { grid-template-columns: 1fr; gap: 4px; }
   .case-head, .case-step { padding: 26px 22px; }
   .form-row { grid-template-columns: 1fr; }
-  .console-body { min-height: 300px; font-size: .74rem; }
+  .console-body { min-height: 430px; font-size: .74rem; }
   .float-badge { font-size: .74rem; padding: 9px 12px; }
 }
 @media (max-width: 520px) {

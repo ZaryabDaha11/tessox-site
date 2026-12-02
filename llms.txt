@@ -1,6 +1,6 @@
 # Tessox
 
-> Tessox (legal name: Tessox Labs) is an AI automation agency founded by Zaryab Khan and Mehmood Bhutta. We build AI automations that take repetitive work off a company's team — lead routing, reporting, research, data entry and support triage — with security built in, so API keys, credentials and customer data never leak into AI tools.
+> Tessox (legal name: Tessox Labs) is an AI automation agency founded by Zaryab Khan and Mehmood Bhutta. We build AI automations that take repetitive work off a company's team, fix automations that keep breaking, and stop API keys, credentials and customer data leaking into AI tools.
 
 Website: https://tessox.com/
 LinkedIn: https://www.linkedin.com/company/tessox
@@ -9,9 +9,16 @@ Contact: hello@tessox.com, or the enquiry form at https://tessox.com/#contact (r
 
 ## Services
 
-- [AI Automation](https://tessox.com/#services): Core service. Agentic, multi-step workflows and integrations; CRM, email and internal-tool automation; monitoring, retries and clear handover documentation.
-- [Offline LLM Integration](https://tessox.com/#services): Private language models deployed on a client's own servers or machines; retrieval (RAG) over internal documents; air-gapped and on-prem setups. Data never leaves the client's network and there is no per-token bill.
-- [AI Data-Leak Prevention](https://tessox.com/#demo): Guards that detect and redact API keys, passwords, connection strings and personal data before a prompt reaches an external LLM, plus audit logs and usage policies. A live demo runs in the browser on the website.
+Core services:
+
+- [AI Automation](https://tessox.com/#services): Agentic, multi-step workflows and integrations; CRM, email and internal-tool automation; monitoring, retries and clear handover documentation.
+- [Automation Repair](https://tessox.com/#services): Audits of existing Zapier, Make and n8n workflows that keep failing; root-cause fixes, error handling and retries; monitoring with Slack alerts and a daily health report.
+- [AI Data-Leak Prevention](https://tessox.com/#services): Tessox AI DLP, a browser extension that detects and redacts API keys, passwords and personal data on the device before a prompt reaches ChatGPT, Claude or Perplexity, deployable fleet-wide via Google Admin, Intune or GPO; plus leak guards inside clients' own AI workflows. A live demo runs in the browser at https://tessox.com/#demo.
+
+Also available:
+
+- [Self-hosted n8n](https://tessox.com/#services): n8n installed and maintained on a client's own server or cloud account (Docker, SSL, backups, updates, monitoring). No per-task pricing; workflow data stays on infrastructure the client controls.
+- [Offline LLMs](https://tessox.com/#services): Private language models on a client's own machines; retrieval (RAG) over internal documents; air-gapped and on-prem setups. Data never leaves the client's network and there is no per-token bill.
 
 ## Selected work
 
