@@ -29,14 +29,14 @@ Contact: hello@tessox.com, or the enquiry form on the homepage (reply within one
 
 - [Tessox AI DLP](https://tessox.com/#work): Our product. Scans prompts and file uploads to ChatGPT, Claude and Perplexity on the device, redacting secrets and pseudonymizing client names. Zero network calls, no backend, fail-closed.
 - [LeadFlow](https://tessox.com/#work): Our product. Lead follow-up with signed webhooks, explainable scoring and human approval before any message is sent; tenant isolation and a full audit trail.
-- [Workflow Sentinel](https://tessox.com/#work): Open-source n8n monitoring kit: instant Slack alerts, a deduplicating watchdog and a daily health digest. From a production setup of 10+ workflows: 12 months with zero unplanned downtime and about 60% fewer incidents.
+- [Workflow Sentinel](https://tessox.com/#work): Open-source n8n monitoring kit: instant Slack alerts, a deduplicating watchdog and a daily health digest. Built from a production n8n setup on self-hosted AWS, where it turned silent failures into instant alerts.
 - [Codebase RAG](https://tessox.com/#work): Open-source, code-aware RAG that answers questions about a repository with file-and-line citations.
-- [Reddit lead routing](https://tessox.com/#work): Client work. n8n pipeline that scans forums, scores intent and pushes qualified leads to the CRM; replaced 20+ hours of weekly manual reading.
-- [Cross-platform reporting](https://tessox.com/#work): Client work. Shopify, GA4 and CRM data in one PostgreSQL database; saved 15 hours a week and let the agency handle five times as many clients without hiring.
-- [Market research agent](https://tessox.com/#work): Client work. Multi-source research written up as an executive report; a three-day task became a 30-second run.
-- [Internal knowledge search](https://tessox.com/#work): Client work. Search agent over company documentation; about 4 hours saved per employee per week.
-- [Automated technical SEO auditor](https://tessox.com/#case-studies): Case study. Website audits went from three days to under two minutes.
-- [YouTube audience intelligence](https://tessox.com/#case-studies): Case study. Research time per content plan cut by 90%.
+- [Reddit lead routing](https://tessox.com/#work): Client work. n8n pipeline that scans forums, scores intent and pushes qualified leads to the CRM; replaced hours of weekly manual reading.
+- [Cross-platform reporting](https://tessox.com/#work): Client work. Shopify, GA4 and CRM data in one PostgreSQL database; saved hours of manual reporting every week and let the agency take on more clients without hiring.
+- [Market research agent](https://tessox.com/#work): Client work. Multi-source research written up as an executive report; a task that took days became a short automated run.
+- [Internal knowledge search](https://tessox.com/#work): Client work. Search agent over company documentation; less time spent hunting for answers.
+- [Automated technical SEO auditor](https://tessox.com/#case-studies): Case study. Website audits went from days to minutes.
+- [YouTube audience intelligence](https://tessox.com/#case-studies): Case study. Research per content plan takes a fraction of the time.
 
 ## How a project runs
 
