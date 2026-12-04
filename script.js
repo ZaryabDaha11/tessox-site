@@ -132,7 +132,7 @@ const CONTACT_EMAIL = "hello@tessox.com";
 const contactForm = document.getElementById("contactForm");
 
 // Arriving from a service page (e.g. /?topic=repair#contact) preselects that topic.
-const TOPIC_FROM_PAGE = { repair: "Fix a broken automation" };
+const TOPIC_FROM_PAGE = { repair: "Fix a broken automation", dlp: "AI data-leak prevention" };
 const wantedTopic = TOPIC_FROM_PAGE[new URLSearchParams(location.search).get("topic")];
 if (wantedTopic) contactForm.elements.topic.value = wantedTopic;
 const contactSubmit = document.getElementById("contactSubmit");

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Security: only this site may run code, load assets or receive data; nothing third-party -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Tessox AI DLP — Stop Secrets Leaking Into ChatGPT &amp; AI Chat</title>
+  <meta name="description" content="A Chrome and Edge extension that finds API keys, passwords and client data in AI chat prompts and uploads, and redacts them on the device before they're sent.">
+  <link rel="canonical" href="https://tessox.com/ai-dlp/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#060607">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tessox">
+  <meta property="og:url" content="https://tessox.com/ai-dlp/">
+  <meta property="og:title" content="Tessox AI DLP: stop secrets leaking into AI chat">
+  <meta property="og:description" content="A browser extension that redacts API keys, passwords and client data on the device, before a prompt reaches ChatGPT, Claude or Perplexity.">
+  <meta property="og:image" content="https://tessox.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tessox: Automations that don't break. AI that doesn't leak.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://tessox.com/ai-dlp/#webpage",
+        "url": "https://tessox.com/ai-dlp/",
+        "name": "Tessox AI DLP — Stop Secrets Leaking Into ChatGPT & AI Chat",
+        "description": "A Chrome and Edge extension that finds API keys, passwords and client data in AI chat prompts and uploads, and redacts them on the device before they're sent.",
+        "isPartOf": { "@id": "https://tessox.com/#website" },
+        "about": { "@id": "https://tessox.com/ai-dlp/#app" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://tessox.com/ai-dlp/#app",
+        "name": "Tessox AI DLP",
+        "applicationCategory": "SecurityApplication",
+        "applicationSubCategory": "Data loss prevention",
+        "operatingSystem": "Google Chrome 116+, Microsoft Edge",
+        "description": "Browser extension that detects and redacts secrets and personal data in prompts and file uploads to ChatGPT, Claude and Perplexity, entirely on the device, before they are sent. Makes no network calls of its own. Deployable company-wide through Google Admin, Microsoft Intune or Group Policy.",
+        "url": "https://tessox.com/ai-dlp/",
+        "publisher": { "@id": "https://tessox.com/#org" },
+        "privacyPolicy": "https://tessox.com/ai-dlp/privacy/"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tessox.com/ai-dlp/#faq",
+        "isPartOf": { "@id": "https://tessox.com/ai-dlp/#webpage" },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can Tessox see what my team types into AI chats?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Scanning and redaction happen inside the browser, and the extension makes no network calls of its own. Prompts, files and anything it finds are never sent to Tessox or anyone else." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI tools does it protect?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It scans and redacts on ChatGPT, Claude and Perplexity. For other AI chat sites, such as Gemini, Copilot, DeepSeek and Grok, an optional guard can warn people or block the site, so data doesn't simply move to an unprotected tool." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers does it run on?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Google Chrome 116 or later, and Microsoft Edge." }
+          },
+          {
+            "@type": "Question",
+            "name": "How is it priced?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It is licensed per organization at a flat annual price, not per seat, so you can cover the whole team. Request a license and we'll send a quote for your organization's size." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it catch everything?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No data-loss tool catches everything, and we don't claim to. It's built to catch high-risk items such as credentials and common personal data, it does not yet read text inside images, and if it can't complete a scan it blocks the message instead of letting it through." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can IT deploy it to the whole company?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Admins can force-install it and lock its settings through Google Admin, Microsoft Intune or Group Policy, and push the license key the same way. No separate console or server is needed." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a href="../" class="brand"><img src="../favicon.svg" alt="" width="30" height="30"> Tessox</a>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="../#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#it">For IT teams</a>
+        <a href="#faq">FAQ</a>
+        <a href="../?topic=dlp#contact" class="btn btn-small">Request a license</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>Stop secrets leaking into ChatGPT, Claude and Perplexity.</h1>
+        <div class="hero-sub">
+          <p>Tessox AI DLP is a browser extension for Chrome and Edge. It finds API keys, passwords and client data in what your team types or uploads to AI chat, and redacts them on the device, before anything is sent.</p>
+          <div class="hero-actions">
+            <a href="../?topic=dlp#contact" class="btn">Request a license</a>
+            <a href="../#demo" class="btn btn-quiet">Try the live demo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="demo demo-static" aria-label="Example: a prompt before and after Tessox AI DLP">
+          <div class="demo-pane">
+            <div class="pane-head"><span>What someone pastes</span></div>
+            <pre class="demo-output">Can you check why our client sync fails?
+
+OPENAI_API_KEY=sk-proj-Fq83Lm0Zt2wRx7Vb9Nc4yQa1Ke6
+DB=postgres://admin:hunter2@db.acme-co.internal/crm
+Client: Northwind Traders, contact j.ruiz@northwind.example</pre>
+          </div>
+          <div class="demo-pane demo-out">
+            <div class="pane-head"><span>What the AI receives</span><span class="status warn">4 items protected</span></div>
+            <pre class="demo-output">Can you check why our client sync fails?
+
+OPENAI_API_KEY=<span class="redacted">[REDACTED:credential]</span>
+DB=<span class="redacted">[REDACTED:credential]</span>
+Client: <span class="redacted">Company_A</span>, contact <span class="redacted">email_A</span></pre>
+          </div>
+        </div>
+        <p class="demo-note">An illustration of what the extension does. Coming soon to the Chrome Web Store.</p>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS: a real sequence, so it is numbered -->
+    <section id="how" class="block">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Someone hits send</h3>
+            <p>On ChatGPT, Claude or Perplexity, a prompt or an attached file is about to leave the browser.</p>
+          </li>
+          <li>
+            <h3>It’s scanned on the device</h3>
+            <p>The extension checks it against secret patterns, personal data and your own list of client and project names.</p>
+          </li>
+          <li>
+            <h3>Sensitive parts are replaced</h3>
+            <p>Secrets are removed for good. Client and project names become placeholders like Company_A.</p>
+          </li>
+          <li>
+            <h3>The AI gets the safe version</h3>
+            <p>The conversation still works: placeholders are swapped back to the real names in the reply you see.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- WHAT IT CATCHES -->
+    <section id="catches" class="block">
+      <div class="wrap">
+        <h2>What it catches</h2>
+        <div class="services">
+          <article class="service">
+            <h3>Secrets</h3>
+            <div class="service-body">
+              <p>API keys and tokens, private keys, passwords and connection strings. These are always removed, never restored.</p>
+            </div>
+          </article>
+          <article class="service">
+            <h3>Personal data</h3>
+            <div class="service-body">
+              <p>Card numbers and IBANs (checked against their checksums to avoid false alarms), US Social Security numbers, email addresses, phone numbers and IP addresses.</p>
+            </div>
+          </article>
+          <article class="service">
+            <h3>Your own sensitive names</h3>
+            <div class="service-body">
+              <p>Add your client names, project code names or anything else that shouldn’t leave the company. They’re replaced with placeholders, so people can still get useful answers.</p>
+            </div>
+          </article>
+          <article class="service">
+            <h3>File uploads</h3>
+            <div class="service-body">
+              <p>Text, code, CSV, JSON, config and log files, PDFs and Office documents are checked before they upload. Images aren’t scanned yet.</p>
+            </div>
+          </article>
+        </div>
+        <div class="also">
+          <h3>You choose how strict it is</h3>
+          <dl>
+            <div><dt>Auto-protect</dt><dd>Redacts silently and shows a short notice of what was removed.</dd></div>
+            <div><dt>Warn or strict</dt><dd>Shows a review step before sending; strict mode removes the option to send unprotected. If a scan can’t run, the message is blocked rather than sent.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTHING TO BREACH -->
+    <section id="private" class="block">
+      <div class="wrap">
+        <div class="block-head">
+          <h2>Built so there’s nothing to breach</h2>
+          <p>Many data-loss tools send your prompts through their own cloud to check them. This one has no cloud.</p>
+        </div>
+        <div class="services">
+          <article class="service">
+            <h3>No network calls</h3>
+            <div class="service-body">
+              <p>Detection runs inside the browser. The extension makes no network requests of its own, loads no remote code, and its security policy forbids it from doing so. Your IT team can confirm this in the browser’s developer tools.</p>
+            </div>
+          </article>
+          <article class="service">
+            <h3>Nothing collected</h3>
+            <div class="service-body">
+              <p>No accounts, no analytics, no tracking. Settings and a small activity log stay on each device, and by default the log records only counts, like “2 emails, 1 secret”, never the values themselves.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR IT -->
+    <section id="it" class="block">
+      <div class="wrap">
+        <h2>For IT teams</h2>
+        <div class="services">
+          <article class="service">
+            <h3>Deploy with the tools you have</h3>
+            <div class="service-body">
+              <p>Force-install it, lock its settings and push your license key through Google Admin, Microsoft Intune or Group Policy. No new server and no vendor console.</p>
+            </div>
+          </article>
+          <article class="service">
+            <h3>Cover the tools it doesn’t scan</h3>
+            <div class="service-body">
+              <p>An optional guard warns people or blocks other AI chat sites, including Gemini, Copilot, DeepSeek, Grok, Mistral, Meta AI and Poe, so data doesn’t simply move to an unprotected tool. It’s off until you turn it on.</p>
+            </div>
+          </article>
+          <article class="service">
+            <h3>Security review, answered</h3>
+            <div class="service-body">
+              <p>We can share a security whitepaper, threat model and a filled-in vendor security questionnaire. Ask when you request a license.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GETTING IT: a real sequence, so it is numbered -->
+    <section id="get" class="block">
+      <div class="wrap">
+        <div class="block-head">
+          <h2>Getting it</h2>
+          <p>Licensed per organization at a flat annual price, not per seat, so you can cover the whole team.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Request a license</h3>
+            <p>Tell us roughly how many people need it. We reply within one business day with a quote.</p>
+          </li>
+          <li>
+            <h3>Get your key</h3>
+            <p>Once you’re set, we send a license key for your organization.</p>
+          </li>
+          <li>
+            <h3>Install</h3>
+            <p>Add the extension from the Chrome Web Store (coming soon), or roll it out to everyone through your device management.</p>
+          </li>
+          <li>
+            <h3>Turn it on</h3>
+            <p>Enter the key in the extension’s settings, or push it through policy. Protection starts straight away.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ (matches the FAQPage structured data above) -->
+    <section id="faq" class="block">
+      <div class="wrap faq-wrap">
+        <h2>Questions</h2>
+        <div class="faq">
+          <details class="faq-item" open>
+            <summary>Can Tessox see what my team types into AI chats?</summary>
+            <p>No. Scanning and redaction happen inside the browser, and the extension makes no network calls of its own. Prompts, files and anything it finds are never sent to Tessox or anyone else.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which AI tools does it protect?</summary>
+            <p>It scans and redacts on ChatGPT, Claude and Perplexity. For other AI chat sites, such as Gemini, Copilot, DeepSeek and Grok, an optional guard can warn people or block the site, so data doesn’t simply move to an unprotected tool.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which browsers does it run on?</summary>
+            <p>Google Chrome 116 or later, and Microsoft Edge.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How is it priced?</summary>
+            <p>It is licensed per organization at a flat annual price, not per seat, so you can cover the whole team. Request a license and we’ll send a quote for your organization’s size.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it catch everything?</summary>
+            <p>No data-loss tool catches everything, and we don’t claim to. It’s built to catch high-risk items such as credentials and common personal data, it does not yet read text inside images, and if it can’t complete a scan it blocks the message instead of letting it through.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can IT deploy it to the whole company?</summary>
+            <p>Yes. Admins can force-install it and lock its settings through Google Admin, Microsoft Intune or Group Policy, and push the license key the same way. No separate console or server is needed.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="contact">
+      <div class="wrap contact-inner">
+        <div class="contact-copy">
+          <h2>Let your team use AI without leaking.</h2>
+          <p>Tell us how many people need it and which AI tools they use. We reply within one business day with a quote.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="../?topic=dlp#contact" class="btn">Request a license</a>
+          <p class="contact-direct">Or email <a href="mailto:hello@tessox.com?subject=Tessox%20AI%20DLP%20license">hello@tessox.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <p>© <span id="year">2026</span> Tessox Labs. Tessox AI DLP reduces the risk of sensitive data reaching AI services; like any data-loss tool, it can’t guarantee every item is caught. ChatGPT, Claude and Perplexity are trademarks of their owners; Tessox is not affiliated with them.</p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="privacy/">Extension privacy policy</a>
+        <a href="mailto:hello@tessox.com">hello@tessox.com</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../page.js"></script>
+</body>
+</html>

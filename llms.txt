@@ -13,13 +13,15 @@ Contact: hello@tessox.com, or the enquiry form on the homepage (reply within one
 - [Live leak-guard demo](https://tessox.com/#demo): Paste text and see which secrets would be redacted; runs in the browser, nothing is sent.
 - [Automation repair](https://tessox.com/automation-repair/): Fix broken n8n, Zapier and Make automations: free review within one business day, a fixed quote, then a root-cause fix with alerts.
 - [Contact](https://tessox.com/#contact): Enquiry form and email address.
+- [Tessox AI DLP](https://tessox.com/ai-dlp/): Product page for the browser extension: what it catches, how it stays on-device, deployment for IT teams, and how to request a license.
+- [Tessox AI DLP privacy policy](https://tessox.com/ai-dlp/privacy/): The extension processes everything on the device and collects nothing.
 - [Privacy policy](https://tessox.com/privacy.html): What the contact form collects, who processes it, and how to have it deleted.
 
 ## Core services
 
 - [AI automation](https://tessox.com/#services): Agentic, multi-step workflows and integrations; CRM, email and internal-tool automation; monitoring, retries and clear handover documentation.
 - [Fixing broken automations](https://tessox.com/automation-repair/): Audits of existing Zapier, Make and n8n workflows that keep failing; root-cause fixes, error handling and retries; monitoring with Slack alerts and a daily health report.
-- [AI data-leak prevention](https://tessox.com/#services): Tessox AI DLP, a browser extension that detects and redacts API keys, passwords and personal data on the device before a prompt reaches ChatGPT, Claude or Perplexity, deployable fleet-wide via Google Admin, Intune or GPO; plus leak guards inside clients' own AI workflows.
+- [AI data-leak prevention](https://tessox.com/ai-dlp/): Tessox AI DLP, a browser extension that detects and redacts API keys, passwords and personal data on the device before a prompt reaches ChatGPT, Claude or Perplexity, deployable fleet-wide via Google Admin, Intune or GPO; plus leak guards inside clients' own AI workflows.
 
 ## Also available
 
@@ -28,7 +30,7 @@ Contact: hello@tessox.com, or the enquiry form on the homepage (reply within one
 
 ## Work
 
-- [Tessox AI DLP](https://tessox.com/#work): Our product. Scans prompts and file uploads to ChatGPT, Claude and Perplexity on the device, redacting secrets and pseudonymizing client names. Zero network calls, no backend, fail-closed.
+- [Tessox AI DLP](https://tessox.com/ai-dlp/): Our product. Scans prompts and file uploads to ChatGPT, Claude and Perplexity on the device, redacting secrets and pseudonymizing client names. Zero network calls, no backend, fail-closed.
 - [LeadFlow](https://tessox.com/#work): Our product. Lead follow-up with signed webhooks, explainable scoring and human approval before any message is sent; tenant isolation and a full audit trail.
 - [Workflow Sentinel](https://tessox.com/#work): Open-source n8n monitoring kit: instant Slack alerts, a deduplicating watchdog and a daily health digest. Built from a production n8n setup on self-hosted AWS, where it turned silent failures into instant alerts.
 - [Codebase RAG](https://tessox.com/#work): Open-source, code-aware RAG that answers questions about a repository with file-and-line citations.
