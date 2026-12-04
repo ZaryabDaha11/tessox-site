@@ -25,67 +25,126 @@
   <meta property="og:image:alt" content="Tessox: Automations that don't break. AI that doesn't leak.">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://tessox.com/automation-repair/#webpage",
-        "url": "https://tessox.com/automation-repair/",
-        "name": "Fix Broken n8n, Zapier & Make Automations — Tessox",
-        "description": "Zaps that keep breaking or n8n flows failing silently? Send us the workflow: free review within one business day, a fixed quote, then a root-cause fix.",
-        "isPartOf": { "@id": "https://tessox.com/#website" },
-        "about": { "@id": "https://tessox.com/#service-repair" },
-        "inLanguage": "en"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://tessox.com/automation-repair/#webpage",
+      "url": "https://tessox.com/automation-repair/",
+      "name": "Fix Broken n8n, Zapier & Make Automations — Tessox",
+      "description": "Zaps that keep breaking or n8n flows failing silently? Send us the workflow: free review within one business day, a fixed quote, then a root-cause fix.",
+      "isPartOf": {
+        "@id": "https://tessox.com/#website"
       },
-      {
-        "@type": "Service",
-        "@id": "https://tessox.com/#service-repair",
-        "name": "Fixing broken automations",
-        "serviceType": "Automation repair",
-        "description": "Diagnosis and repair of failing Zapier, Make and n8n workflows: root-cause fixes, error handling and retries, plus Slack or email alerts and a daily health report. Free review within one business day and a fixed quote before work starts.",
-        "provider": { "@id": "https://tessox.com/#org" },
-        "url": "https://tessox.com/automation-repair/"
+      "about": {
+        "@id": "https://tessox.com/#service-repair"
       },
-      {
-        "@type": "FAQPage",
-        "@id": "https://tessox.com/automation-repair/#faq",
-        "isPartOf": { "@id": "https://tessox.com/automation-repair/#webpage" },
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How much does a repair cost?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The review is free. After looking at the workflow we send a fixed quote for the repair, and nothing starts until you agree to it." }
-          },
-          {
-            "@type": "Question",
-            "name": "How fast can you look at it?",
-            "acceptedAnswer": { "@type": "Answer", "text": "We review your workflow within one business day of receiving it. Most fixes are done within a week, and the quote tells you the timeline for yours." }
-          },
-          {
-            "@type": "Question",
-            "name": "Can you fix a workflow someone else built?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Most of the workflows we fix were built by someone who has moved on, or by a freelancer who is no longer around. Part of the job is documenting how it works, so the next person isn't starting from zero." }
-          },
-          {
-            "@type": "Question",
-            "name": "Which platforms do you work with?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Zapier, Make and n8n, both n8n Cloud and self-hosted n8n, along with the apps they connect to, such as CRMs, Google Workspace, Slack, Shopify, databases and APIs." }
-          },
-          {
-            "@type": "Question",
-            "name": "What if the workflow can't be fixed?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sometimes a workflow is cheaper to rebuild than to patch. If the review shows that, we tell you, explain why, and quote both options so you can choose." }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you need our passwords?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. We ask for the least access the job needs, usually editor access to the specific workflow or a temporary account, and you can remove it as soon as we're done. Never email us passwords or API keys." }
-          }
-        ]
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@id": "https://tessox.com/automation-repair/#breadcrumb"
       }
-    ]
-  }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://tessox.com/#service-repair",
+      "name": "Fixing broken automations",
+      "serviceType": "Automation repair",
+      "description": "Diagnosis and repair of failing Zapier, Make and n8n workflows: root-cause fixes, error handling and retries, plus Slack or email alerts and a daily health report. Free review within one business day and a fixed quote before work starts.",
+      "provider": {
+        "@id": "https://tessox.com/#org"
+      },
+      "url": "https://tessox.com/automation-repair/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tessox.com/automation-repair/#faq",
+      "isPartOf": {
+        "@id": "https://tessox.com/automation-repair/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does a repair cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The review is free. After looking at the workflow we send a fixed quote for the repair, and nothing starts until you agree to it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fast can you look at it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We review your workflow within one business day of receiving it. Most fixes are done within a week, and the quote tells you the timeline for yours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you fix a workflow someone else built?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It doesn't matter who built it, whether a former colleague, a freelancer or another agency. Part of the job is documenting how it works, so the next person isn't starting from zero."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which platforms do you work with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Zapier, Make and n8n, both n8n Cloud and self-hosted n8n, along with the apps they connect to, such as CRMs, Google Workspace, Slack, Shopify, databases and APIs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the workflow can't be fixed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sometimes a workflow is cheaper to rebuild than to patch. If the review shows that, we tell you, explain why, and quote both options so you can choose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need our passwords?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We ask for the least access the job needs, usually editor access to the specific workflow or a temporary account, and you can remove it as soon as we're done. Never email us passwords or API keys."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://tessox.com/#org",
+      "name": "Tessox",
+      "url": "https://tessox.com/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tessox.com/#website",
+      "url": "https://tessox.com/",
+      "name": "Tessox"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://tessox.com/automation-repair/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tessox",
+          "item": "https://tessox.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Automation repair",
+          "item": "https://tessox.com/automation-repair/"
+        }
+      ]
+    }
+  ]
+}
   </script>
   <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
@@ -247,7 +306,7 @@
           </details>
           <details class="faq-item">
             <summary>Can you fix a workflow someone else built?</summary>
-            <p>Yes. Most of the workflows we fix were built by someone who has moved on, or by a freelancer who is no longer around. Part of the job is documenting how it works, so the next person isn’t starting from zero.</p>
+            <p>Yes. It doesn’t matter who built it, whether a former colleague, a freelancer or another agency. Part of the job is documenting how it works, so the next person isn’t starting from zero.</p>
           </details>
           <details class="faq-item">
             <summary>Which platforms do you work with?</summary>

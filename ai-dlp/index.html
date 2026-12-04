@@ -25,70 +25,130 @@
   <meta property="og:image:alt" content="Tessox: Automations that don't break. AI that doesn't leak.">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://tessox.com/ai-dlp/#webpage",
-        "url": "https://tessox.com/ai-dlp/",
-        "name": "Tessox AI DLP — Stop Secrets Leaking Into ChatGPT & AI Chat",
-        "description": "A Chrome and Edge extension that finds API keys, passwords and client data in AI chat prompts and uploads, and redacts them on the device before they're sent.",
-        "isPartOf": { "@id": "https://tessox.com/#website" },
-        "about": { "@id": "https://tessox.com/ai-dlp/#app" },
-        "inLanguage": "en"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://tessox.com/ai-dlp/#webpage",
+      "url": "https://tessox.com/ai-dlp/",
+      "name": "Tessox AI DLP — Stop Secrets Leaking Into ChatGPT & AI Chat",
+      "description": "A Chrome and Edge extension that finds API keys, passwords and client data in AI chat prompts and uploads, and redacts them on the device before they're sent.",
+      "isPartOf": {
+        "@id": "https://tessox.com/#website"
       },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://tessox.com/ai-dlp/#app",
-        "name": "Tessox AI DLP",
-        "applicationCategory": "SecurityApplication",
-        "applicationSubCategory": "Data loss prevention",
-        "operatingSystem": "Google Chrome 116+, Microsoft Edge",
-        "description": "Browser extension that detects and redacts secrets and personal data in prompts and file uploads to ChatGPT, Claude and Perplexity, entirely on the device, before they are sent. Makes no network calls of its own. Deployable company-wide through Google Admin, Microsoft Intune or Group Policy.",
-        "url": "https://tessox.com/ai-dlp/",
-        "publisher": { "@id": "https://tessox.com/#org" },
-        "privacyPolicy": "https://tessox.com/ai-dlp/privacy/"
+      "about": {
+        "@id": "https://tessox.com/ai-dlp/#app"
       },
-      {
-        "@type": "FAQPage",
-        "@id": "https://tessox.com/ai-dlp/#faq",
-        "isPartOf": { "@id": "https://tessox.com/ai-dlp/#webpage" },
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can Tessox see what my team types into AI chats?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Scanning and redaction happen inside the browser, and the extension makes no network calls of its own. Prompts, files and anything it finds are never sent to Tessox or anyone else." }
-          },
-          {
-            "@type": "Question",
-            "name": "Which AI tools does it protect?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It scans and redacts on ChatGPT, Claude and Perplexity. For other AI chat sites, such as Gemini, Copilot, DeepSeek and Grok, an optional guard can warn people or block the site, so data doesn't simply move to an unprotected tool." }
-          },
-          {
-            "@type": "Question",
-            "name": "Which browsers does it run on?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Google Chrome 116 or later, and Microsoft Edge." }
-          },
-          {
-            "@type": "Question",
-            "name": "How is it priced?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It is licensed per organization at a flat annual price, not per seat, so you can cover the whole team. Request a license and we'll send a quote for your organization's size." }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it catch everything?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No data-loss tool catches everything, and we don't claim to. It's built to catch high-risk items such as credentials and common personal data, it does not yet read text inside images, and if it can't complete a scan it blocks the message instead of letting it through." }
-          },
-          {
-            "@type": "Question",
-            "name": "Can IT deploy it to the whole company?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Admins can force-install it and lock its settings through Google Admin, Microsoft Intune or Group Policy, and push the license key the same way. No separate console or server is needed." }
-          }
-        ]
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@id": "https://tessox.com/ai-dlp/#breadcrumb"
       }
-    ]
-  }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://tessox.com/ai-dlp/#app",
+      "name": "Tessox AI DLP",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Data loss prevention",
+      "operatingSystem": "Google Chrome 116+, Microsoft Edge",
+      "description": "Browser extension that detects and redacts secrets and personal data in prompts and file uploads to ChatGPT, Claude and Perplexity, entirely on the device, before they are sent. Makes no network calls of its own. Deployable company-wide through Google Admin, Microsoft Intune or Group Policy.",
+      "url": "https://tessox.com/ai-dlp/",
+      "publisher": {
+        "@id": "https://tessox.com/#org"
+      },
+      "privacyPolicy": "https://tessox.com/ai-dlp/privacy/",
+      "browserRequirements": "Requires Google Chrome 116 or later, or Microsoft Edge"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tessox.com/ai-dlp/#faq",
+      "isPartOf": {
+        "@id": "https://tessox.com/ai-dlp/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can Tessox see what my team types into AI chats?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Scanning and redaction happen inside the browser, and the extension makes no network calls of its own. Prompts, files and anything it finds are never sent to Tessox or anyone else."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI tools does it protect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It works on ChatGPT, Claude and Perplexity today. Support for more AI chat tools is on the way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which browsers does it run on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google Chrome 116 or later, and Microsoft Edge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is it priced?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is licensed per organization at a flat annual price, not per seat, so you can cover the whole team. Request a license and we'll send a quote for your organization's size."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it catch everything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No data-loss tool catches everything, and we don't claim to. It's built to catch high-risk items such as credentials and common personal data, it does not yet read text inside images, and if it can't complete a scan it blocks the message instead of letting it through."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can IT deploy it to the whole company?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Admins can force-install it and lock its settings through Google Admin, Microsoft Intune or Group Policy, and push the license key the same way. No separate console or server is needed."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://tessox.com/#org",
+      "name": "Tessox",
+      "url": "https://tessox.com/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tessox.com/#website",
+      "url": "https://tessox.com/",
+      "name": "Tessox"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://tessox.com/ai-dlp/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Tessox",
+          "item": "https://tessox.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tessox AI DLP",
+          "item": "https://tessox.com/ai-dlp/"
+        }
+      ]
+    }
+  ]
+}
   </script>
   <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
@@ -249,9 +309,9 @@ Client: <span class="redacted">Company_A</span>, contact <span class="redacted">
             </div>
           </article>
           <article class="service">
-            <h3>Cover the tools it doesn’t scan</h3>
+            <h3>Which AI tools it covers</h3>
             <div class="service-body">
-              <p>An optional guard warns people or blocks other AI chat sites, including Gemini, Copilot, DeepSeek, Grok, Mistral, Meta AI and Poe, so data doesn’t simply move to an unprotected tool. It’s off until you turn it on.</p>
+              <p>It works on ChatGPT, Claude and Perplexity today, the AI chat tools most teams use. Support for more AI chat tools is on the way.</p>
             </div>
           </article>
           <article class="service">
@@ -303,7 +363,7 @@ Client: <span class="redacted">Company_A</span>, contact <span class="redacted">
           </details>
           <details class="faq-item">
             <summary>Which AI tools does it protect?</summary>
-            <p>It scans and redacts on ChatGPT, Claude and Perplexity. For other AI chat sites, such as Gemini, Copilot, DeepSeek and Grok, an optional guard can warn people or block the site, so data doesn’t simply move to an unprotected tool.</p>
+            <p>It works on ChatGPT, Claude and Perplexity today. Support for more AI chat tools is on the way.</p>
           </details>
           <details class="faq-item">
             <summary>Which browsers does it run on?</summary>

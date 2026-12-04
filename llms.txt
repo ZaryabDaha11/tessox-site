@@ -51,8 +51,8 @@ Contact: hello@tessox.com, or the enquiry form on the homepage (reply within one
 
 ## Team
 
-- [Zaryab Khan](https://www.linkedin.com/in/zaryab-khan-/): Co-Founder & Lead AI Automation Engineer. Builds automation pipelines, offline LLM deployments and AI security tooling, including Tessox AI DLP.
-- [Mehmood Bhutta](https://www.linkedin.com/in/mehmood-jb/): Co-Founder & Lead AI Automation Engineer. Designs and ships automation workflows and leads client partnerships.
+- [Zaryab Khan](https://www.linkedin.com/in/zaryab-khan-/): Co-Founder & CTO. Builds automation pipelines, offline LLM deployments and AI security tooling, including Tessox AI DLP.
+- [Mehmood Bhutta](https://www.linkedin.com/in/mehmood-jb/): Co-Founder & COO. Designs and ships automation workflows and leads client partnerships.
 
 ## About the name
 
